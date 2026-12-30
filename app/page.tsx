@@ -115,17 +115,22 @@ export default function Home() {
       const box = img.parentElement;
       if (!box || !img.complete || !img.naturalWidth) return;
       const travel = Math.max(0, img.getBoundingClientRect().height - box.clientHeight);
-      img.style.setProperty("--travel", `${travel}px`);
-      img.style.setProperty("--dur", `${Math.min(46, Math.max(10, travel / 85))}s`);
+      const h = img.getBoundingClientRect().height;
+      const thumb = Math.max(8, Math.min(100, (box.clientHeight / h) * 100));
+      box.style.setProperty("--travel", `${travel}px`);
+      box.style.setProperty("--dur", `${Math.min(46, Math.max(10, travel / 85))}s`);
+      box.style.setProperty("--thumb", `${thumb}%`);
+      box.style.setProperty("--thumb-move", `${(100 / thumb - 1) * 100}%`);
     };
     const onLoad = (e: Event) => measure(e.target as HTMLImageElement);
     imgs.forEach((img) => { img.addEventListener("load", onLoad); measure(img); });
     const ro = new ResizeObserver(() => imgs.forEach(measure));
     cases.forEach((c) => ro.observe(c));
+    // Start as soon as the picture itself is a little on screen, not the whole card.
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => e.target.classList.toggle("playing", e.isIntersecting));
-    }, { threshold: 0.25 });
-    cases.forEach((c) => io.observe(c));
+      entries.forEach((e) => e.target.closest(".case")?.classList.toggle("playing", e.isIntersecting));
+    }, { threshold: 0.12 });
+    cases.forEach((c) => { const v = c.querySelector(".case-visual"); if (v) io.observe(v); });
     return () => { io.disconnect(); ro.disconnect(); imgs.forEach((img) => img.removeEventListener("load", onLoad)); };
   }, []);
 
@@ -274,24 +279,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="work-section" id="work">
-        <div className="section-label">
-          <span>03 / Selected work</span>
-          <span>Different answers by design</span>
-        </div>
-
-        <div className="work-intro">
-          <h2>The work<br />speaks bespoke.</h2>
-          <p>
-            Different industries. Different challenges. Different answers.
-            Every project begins with the business in front of us, then becomes
-            something only that business could own.
-          </p>
-        </div>
-
+      <section className="scene-section" aria-label="Promotional Director">
         <div className="projects">
-          {projects.map((project) =>
-            project.href ? (
+          {projects.filter((project) => project.href).map((project) => (
             <article className={`project ${project.className}`} key={project.number} ref={scene}>
               <a className="project-card-link" href={`${githubPagesBasePath}${project.href}`} aria-label="Make a scene: see the Promotional Director">
                 <div className="project-visual promo-card">
@@ -322,7 +312,7 @@ export default function Home() {
                 </div>
                 <div className="project-meta">
                   <div>
-                    <span>{project.number} / Service</span>
+                    <span>Service</span>
                     <h3>{project.name}</h3>
                   </div>
                   <div>
@@ -336,11 +326,31 @@ export default function Home() {
                 </div>
               </a>
             </article>
-            ) : (
+          ))}
+        </div>
+      </section>
+      <section className="work-section" id="work">
+        <div className="section-label">
+          <span>03 / Selected work</span>
+          <span>Different answers by design</span>
+        </div>
+
+        <div className="work-intro">
+          <h2>The work<br />speaks bespoke.</h2>
+          <p>
+            Different industries. Different challenges. Different answers.
+            Every project begins with the business in front of us, then becomes
+            something only that business could own.
+          </p>
+        </div>
+
+        <div className="projects">
+          {projects.filter((project) => !project.href).map((project) => (
             <article className={`project case ${project.className}`} key={project.number}>
               <p className="case-live" aria-hidden="true"><i />Live site<span>{project.page}</span></p>
               <div className="case-visual" aria-hidden="true">
                 <div className="case-desk">
+                  <i className="case-bar"><b /></i>
                   <img className="case-scroll" src={`${githubPagesBasePath}/work/scroll/${project.shot}-desktop.webp`} alt="" loading="lazy" decoding="async" />
                 </div>
                 <div className="case-phone">
@@ -369,8 +379,7 @@ export default function Home() {
                 </div>
               </div>
             </article>
-            ),
-          )}
+          ))}
         </div>
 
         <h3 className="work-close">

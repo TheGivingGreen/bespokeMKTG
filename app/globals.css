@@ -3203,12 +3203,19 @@ footer{background:#050505;color:var(--paper)}
 .case-phone{aspect-ratio:390/844;border-radius:clamp(14px,1.8vw,30px);box-shadow:0 30px 60px -30px #0007}
 .case-scroll{position:absolute;top:0;left:0;width:100%;height:auto;max-width:none;will-change:transform;transform:translateY(0)}
 @media(prefers-reduced-motion:no-preference){
- .case-scroll{animation:case-pan var(--dur,24s) ease-in-out infinite alternate;animation-play-state:paused}
+ .case-scroll{animation:case-pan var(--dur,24s) cubic-bezier(.2,.5,.4,1) infinite alternate;animation-play-state:paused}
+ .case-bar b{animation:case-thumb var(--dur,24s) cubic-bezier(.2,.5,.4,1) infinite alternate;animation-play-state:paused}
+ .case.playing .case-bar b{animation-play-state:running}
+ .case .case-visual:hover .case-bar b{animation-play-state:paused}
  .case.playing .case-scroll{animation-play-state:running}
- .case.playing .case-phone .case-scroll{animation-delay:1.2s}
  .case .case-visual:hover .case-scroll{animation-play-state:paused}
 }
-@keyframes case-pan{0%,7%{transform:translateY(0)}93%,100%{transform:translateY(calc(var(--travel,0px) * -1))}}
+@keyframes case-pan{0%{transform:translateY(0)}96%,100%{transform:translateY(calc(var(--travel,0px) * -1))}}
+@keyframes case-thumb{0%{transform:translateY(0)}96%,100%{transform:translateY(var(--thumb-move,0%))}}
+/* A thin scroll bar on the desktop view shows it is a live page that scrolls, and where you are in it. */
+.case-bar{position:absolute;z-index:2;top:12px;bottom:12px;right:8px;width:4px;border-radius:2px;background:rgba(128,128,128,.35);pointer-events:none}
+.case-bar b{display:block;width:100%;height:var(--thumb,20%);border-radius:2px;background:var(--magenta)}
+@media(max-width:800px){.case-bar{top:8px;bottom:8px;right:5px;width:3px}}
 @media(max-width:800px){
  .case-visual{display:block;position:relative;margin-bottom:calc(14vw + 22px)}
  .case-desk{border-radius:6px}
@@ -3230,3 +3237,10 @@ footer{background:#050505;color:var(--paper)}
 }
 @keyframes scene-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
 @keyframes scene-breathe{0%,100%{transform:scale(1)}30%{transform:scale(1.06)}}
+/* Make a Scene sits right after the services as its own section, before the case studies. */
+.scene-section{padding:clamp(56px,6vw,110px) 32px 0;background:var(--paper)}
+.scene-section .projects{display:block}
+.scene-section .promo-director{margin-top:0}
+@media(max-width:800px){.scene-section{padding:56px 20px 0}}
+
+.scene-section + .work-section{padding-top:clamp(64px,7vw,120px)}
