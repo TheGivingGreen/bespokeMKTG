@@ -3191,4 +3191,42 @@ footer{background:#050505;color:var(--paper)}
 @media(min-width:801px) and (max-width:1500px){.discipline{grid-template-columns:62px minmax(300px,.82fr) minmax(440px,1.18fr)}}
 @media(min-width:801px) and (max-width:1099px){.discipline{grid-template-columns:50px minmax(240px,.85fr) minmax(320px,1.15fr)}}
 @media(max-width:800px){.discipline{grid-template-columns:34px 1fr}.discipline p{grid-column:2}.pd-deliverable-list article{grid-template-columns:28px 1fr}}
+/* Case studies, Dec 30 2026: the real sites, large and straight. A desktop capture and a phone capture
+   glide down the live page while the card is on screen; hover pauses so a visitor can read. */
+.projects .project.case{grid-column:1/-1;margin-top:0}
+.case-live{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.case-live i{width:8px;height:8px;border-radius:50%;background:var(--magenta)}
+.case-live span{font-weight:600;letter-spacing:.02em;text-transform:none;opacity:.65}
+.case-visual{display:grid;grid-template-columns:minmax(0,3.45fr) minmax(0,1fr);gap:clamp(12px,1.6vw,28px);align-items:start;margin-bottom:22px}
+.case-desk,.case-phone{position:relative;overflow:hidden;background:#0c0c0c;isolation:isolate}
+.case-desk{aspect-ratio:16/10;border-radius:8px;box-shadow:0 30px 60px -30px #0007}
+.case-phone{aspect-ratio:390/844;border-radius:clamp(14px,1.8vw,30px);box-shadow:0 30px 60px -30px #0007}
+.case-scroll{position:absolute;top:0;left:0;width:100%;height:auto;max-width:none;will-change:transform;transform:translateY(0)}
+@media(prefers-reduced-motion:no-preference){
+ .case-scroll{animation:case-pan var(--dur,24s) ease-in-out infinite alternate;animation-play-state:paused}
+ .case.playing .case-scroll{animation-play-state:running}
+ .case.playing .case-phone .case-scroll{animation-delay:1.2s}
+ .case .case-visual:hover .case-scroll{animation-play-state:paused}
+}
+@keyframes case-pan{0%,7%{transform:translateY(0)}93%,100%{transform:translateY(calc(var(--travel,0px) * -1))}}
+@media(max-width:800px){
+ .case-visual{display:block;position:relative;margin-bottom:calc(14vw + 22px)}
+ .case-desk{border-radius:6px}
+ .case-phone{position:absolute;right:4%;bottom:-14vw;width:27%;border-radius:12px;box-shadow:0 18px 36px -12px #000a;outline:3px solid var(--paper)}
+}
 
+/* Make a Scene pulse (Dec 30 2026): a soft ring every 1.6 s (about 0.6 Hz, far under WCAG 2.3.1's
+   3 per second, and an expanding fade rather than a flash). Desktop: while the card is hovered or focused.
+   Touch screens: three pulses when the card comes into view, then stop (under WCAG 2.2.2's 5 seconds). */
+.promo-card-bottom .scene-go{position:relative}
+.promo-card-bottom .scene-go::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--magenta);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .project-card-link:is(:hover,:focus-visible) .scene-go::before{animation:scene-ring 1.6s cubic-bezier(.2,.6,.35,1) infinite}
+ .project-card-link:is(:hover,:focus-visible) .promo-card-bottom .scene-go{animation:scene-breathe 1.6s ease-in-out infinite}
+ @media(hover:none){
+  .nudge .scene-go::before{animation:scene-ring 1.6s cubic-bezier(.2,.6,.35,1) .4s 3}
+  .nudge .promo-card-bottom .scene-go{animation:scene-breathe 1.6s ease-in-out .4s 3}
+ }
+}
+@keyframes scene-ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+@keyframes scene-breathe{0%,100%{transform:scale(1)}30%{transform:scale(1.06)}}
