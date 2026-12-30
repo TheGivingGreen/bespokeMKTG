@@ -197,7 +197,7 @@ export default function PromotionalDirectorPage() {
             <h3>New York nightlife</h3>
             <p>
               Tunnel, Twilo, LIFE, Palladium, Limelight, Club USA, Roxy,
-              Webster Hall, Centro-Fly, Groove Jet, Guesthouse Nightclub,
+              Webster Hall, Exit, Veruka, Guesthouse Nightclub,
               Spotlight Live, Expo, System, Wonder Bar and Tavern on the Green.{" "}
               <strong style={{ color: "var(--paper)" }}>
                 I could go on and on. Let’s just say if you ran New York nightlife,
