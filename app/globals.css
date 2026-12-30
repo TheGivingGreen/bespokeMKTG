@@ -3170,3 +3170,5 @@ footer{background:#050505;color:var(--paper)}
 @media(max-width:640px){.mq-top small{max-width:140px;text-align:right;line-height:1.5}.mq-top{padding-bottom:16px}}
 @media(prefers-reduced-motion:no-preference){.mq.active img{animation:mqzoom 7s cubic-bezier(.28,.12,.44,1) both}}
 @keyframes mqzoom{from{transform:scale(1)}to{transform:scale(1.088)}}
+/* The open phone menu sits on cream, so its Close label switches to ink. */
+@media(max-width:800px){.menu-button[aria-expanded="true"]{color:var(--ink)}}
