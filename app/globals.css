@@ -3303,3 +3303,4 @@ footer{background:#050505;color:var(--paper)}
 }
 /* Phone: the stacked monthly headings get a touch more line height so commas clear the line below (Arnold, round 4). */
 @media(max-width:800px){.pd-deliverable-list h3{line-height:1.04}}
+@media(min-width:801px){.running .eyes-stage .room-beat img,[data-theme=night] .running .eyes-stage .room-beat img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 80%;transform-origin:50% 80%}}
