@@ -2953,7 +2953,9 @@ footer > a:last-child {
 }
 .read-line {position:fixed;z-index:120;inset:0 0 auto;height:3px;background:var(--magenta);transform:scaleX(var(--read,0));transform-origin:left;pointer-events:none}
 :is(.site-nav a,.project-link,.hero-cta,.home-offer-link) {text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--magenta);text-decoration-thickness:2px}
-.contact-content>a,.pd-button,.pd-final .pd-button {background:var(--magenta);color:var(--ink);padding-inline:20px;border:none}
+.contact-content>a,.pd-button {background:var(--magenta);color:var(--ink);padding-inline:20px;border:none}
+/* The closing section is magenta, so its button inverts to black. */
+.pd-final .pd-button {background:var(--ink);color:var(--paper);padding-inline:20px;border:none}
 :is(.contact-content>a,.pd-button):is(:hover,:focus-visible){outline:2px solid currentColor;outline-offset:-6px}
 .walk,.skip-film {display:none}
 .running .hero-art {visibility:hidden}
@@ -3030,6 +3032,16 @@ footer > a:last-child {
 .night-strip{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-bottom:14px}
 .night-strip img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .pd-rooms .pd-rooms-grid{grid-auto-flow:dense}
+/* Five photos stay in the grid after the night strip took three. Named areas leave no holes. */
+.pd-rooms .pd-rooms-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(190px,21vw,380px);grid-template-areas:"skyline red haze" "booth red lasers"}
+.pd-rooms .pd-room-skyline{grid-area:skyline}
+.pd-rooms .pd-room-red-room{grid-area:red}
+.pd-rooms .pd-room-blue-haze{grid-area:haze}
+.pd-rooms .pd-room-dj-booth{grid-area:booth}
+.pd-rooms .pd-room-lasers{grid-area:lasers}
+@media(max-width:800px){
+ .pd-rooms .pd-rooms-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44vw;grid-template-areas:"skyline skyline" "red haze" "red booth" "lasers lasers"}
+}
 @media(max-width:800px){
  .night-strip{grid-template-columns:1fr}
  .night-strip img:nth-child(2){max-width:600px;justify-self:center}

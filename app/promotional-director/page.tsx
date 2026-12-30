@@ -159,7 +159,7 @@ export default function PromotionalDirectorPage() {
         </div>
 
         <figure className="mq" ref={room} id="marquee">
-          <img src={githubPagesBasePath+"/events/marquee.jpg"} alt="The holiday crowd on the dance floor at Marquee, seen from the balcony" />
+          <img src={githubPagesBasePath+"/events/marquee.jpg"} loading="lazy" decoding="async" alt="The holiday crowd on the dance floor at Marquee, seen from the balcony" />
           <div className="mq-top"><b>bespoke <span>MKTG</span></b><small>Promotional Director</small></div>
           <figcaption><strong>MARQUEE</strong>St. Louis, Missouri</figcaption>
         </figure>

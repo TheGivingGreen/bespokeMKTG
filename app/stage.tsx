@@ -87,7 +87,15 @@ export function Stage(){
     const end=document.getElementById('contact');
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
     const small=matchMedia('(max-width: 800px)');
-    let frame=0,start=0,walked=false,active=true;
+    let frame=0,start=0,walked=false,active=true,settled=false;
+    // The browser jumps to a #section before "running" changes the layout above it.
+    // Realign once, the first time "running" switches, so links land like main.
+    function realign(){
+      settled=true;
+      const id=decodeURIComponent(location.hash.slice(1));
+      const target=id?document.getElementById(id):null;
+      if(target) window.scrollTo({top:target.getBoundingClientRect().top+scrollY,behavior:'instant'});
+    }
     function request(){if(!frame&&active) frame=requestAnimationFrame(update)}
     function update(now:number){
       frame=0;
@@ -95,7 +103,11 @@ export function Stage(){
       root.style.setProperty('--read',String(clamp(scrollY/Math.max(1,root.scrollHeight-vh))));
       if(!hero||!poster||!canvas||!ctx||!eyes)return;
       const enabled=!reduce.matches&&poster.naturalWidth===1770;
-      hero.parentElement?.classList.toggle('running',enabled);
+      const opening=hero.parentElement;
+      if(opening&&opening.classList.contains('running')!==enabled){
+        opening.classList.toggle('running',enabled);
+        if(!settled){realign();request();return;}
+      }
       if(!enabled)return;
       const phone=small.matches;
       const box=canvas.getBoundingClientRect(),w=box.width,h=box.height;
@@ -166,8 +178,8 @@ export function Venue(){
     </div>
     <div id="venue-photos">
       <div className="venue-turn">
-        <img aria-hidden={late} src={base+'/club/skyline.jpg'} alt="Guests overlooking the St. Louis skyline at dusk" />
-        <img aria-hidden={!late} src={base+'/concepts/crimson.jpg'} alt="A dance floor under crimson spotlights" />
+        <img aria-hidden={late} loading="lazy" decoding="async" src={base+'/club/skyline.jpg'} alt="Guests overlooking the St. Louis skyline at dusk" />
+        <img aria-hidden={!late} loading="lazy" decoding="async" src={base+'/concepts/crimson.jpg'} alt="A dance floor under crimson spotlights" />
       </div>
     </div>
   </div>
