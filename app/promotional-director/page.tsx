@@ -1,7 +1,8 @@
 "use client";
 
 import { Venue } from "../stage";
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useState, useEffect, useRef } from "react";
+import { useMenu } from "../use-menu";
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -49,7 +50,7 @@ const monthlyDeliverables = [
   "Weekly night promotion",
   "Website updates",
   "Ticketing and RSVP setup, available on select tiers",
-  "A chatbot for reservations or catering, available as a separately priced add on",
+  "Reservation and catering inquiries answered online, available as a separately priced add on",
 ];
 
 export default function PromotionalDirectorPage() {
@@ -64,6 +65,8 @@ export default function PromotionalDirectorPage() {
     return ()=>observer.disconnect();
   },[]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useMenu(menuOpen, closeMenu);
 
   return (
     <main className="pd-page">
@@ -137,9 +140,6 @@ export default function PromotionalDirectorPage() {
               senior promotional direction without adding another full time
               salary to payroll.
             </p>
-            <p className="pd-emphasis">
-              AI handles production. Ozzie&apos;s 30 years decides what gets made.
-            </p>
           </div>
         </div>
       </section>
@@ -152,7 +152,7 @@ export default function PromotionalDirectorPage() {
         <div className="pd-proof-intro">
           <h2>Not learned<br />from a feed.</h2>
           <p>
-            Three decades inside nightlife, hospitality and promotion. The
+            A career inside nightlife, hospitality and promotion. The
             judgment comes from building the night, reading the crowd and knowing
             what makes people move.
           </p>
@@ -164,8 +164,7 @@ export default function PromotionalDirectorPage() {
           <figcaption><strong>MARQUEE</strong>St. Louis, Missouri</figcaption>
         </figure>
         <p className="pd-career-label">
-          Selected career highlights from more than 30 years working across
-          hundreds of venues nationwide.
+          Selected career highlights from hundreds of venues nationwide.
         </p>
 
         <div className="pd-credential-list">

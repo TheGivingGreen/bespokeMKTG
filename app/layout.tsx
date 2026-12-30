@@ -53,9 +53,6 @@ export const metadata: Metadata = {
   },
   description:
     "Original brand direction, marketing strategy, social content, campaigns, experiences, and websites shaped by more than 30 years of creative judgment.",
-  other: {
-    "codex-preview": "development",
-  },
   icons: {
     icon: `${githubPagesBasePath}/favicon.svg`,
     shortcut: `${githubPagesBasePath}/favicon.svg`,

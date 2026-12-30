@@ -1,7 +1,8 @@
 "use client";
 
 import { Stage } from "./stage";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useMenu } from "./use-menu";
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -62,7 +63,7 @@ const projects = [
     number: "03",
     name: "Caviar Louie",
     category: "Brand / Website / Search",
-    copy: "St. Louis' first premier mobile caviar cart, launched with a complete website, seven occasion pages, a brand identity kit, and search built for AI answers.",
+    copy: "St. Louis' first premier mobile caviar cart, launched with a complete website, seven occasion pages and a brand identity kit.",
     className: "caviar",
     mark: "WE COME TO YOU",
     shot: "caviar",
@@ -86,7 +87,7 @@ const projects = [
     number: "05",
     name: "Promotional Director",
     category: "Promotion / Activation / Participation",
-    copy: "Thirty-plus years of building promotions, events, environments, and customer experiences that move people from attention to participation.",
+    copy: "Building promotions, events, environments, and customer experiences that move people from attention to participation.",
     className: "promo-director",
     mark: "MAKE A SCENE.",
     href: "/promotional-director/",
@@ -96,6 +97,8 @@ const projects = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useMenu(menuOpen, closeMenu);
   const scene = useRef<HTMLElement>(null);
   useEffect(() => {
     // Make a Scene: one gentle arrow nudge the first time the card is mostly on screen.
@@ -294,7 +297,7 @@ export default function Home() {
 
         <canvas className="walk" aria-hidden="true" />
         <div className="hero-art" aria-hidden="true">
-          <img src={`${githubPagesBasePath}/bespoke-sheep-lineup-transparent.png`} alt="" />
+          <img src={`${githubPagesBasePath}/bespoke-sheep-lineup-transparent.webp`} alt="" />
         </div>
 
         <span className="hero-corner" aria-hidden="true">⌟</span>
@@ -331,7 +334,7 @@ export default function Home() {
             <p>
               That is where I come in. I oversee the brand, the voice, the
               creative, the social presence, and the marketing behind it. You
-              get more than 30 years of judgment and creative direction applied
+              get senior judgment and creative direction applied
               directly to your business, without having to build an entire
               marketing department to get it.
             </p>
@@ -458,7 +461,7 @@ export default function Home() {
                   >
                     <b />
                   </div>
-                  <img className="case-scroll" src={`${githubPagesBasePath}/work/scroll/${project.shot}-desktop.webp`} alt="" loading="lazy" decoding="async" draggable={false} />
+                  <img className="case-scroll" src={`${githubPagesBasePath}/work/scroll/${project.shot}-desktop.webp`} srcSet={`${githubPagesBasePath}/work/scroll/${project.shot}-desktop-1080.webp 1080w, ${githubPagesBasePath}/work/scroll/${project.shot}-desktop.webp 2160w`} sizes="(max-width: 800px) 92vw, 74vw" alt="" loading="lazy" decoding="async" draggable={false} />
                 </div>
                 <div className="case-phone">
                   <img className="case-scroll" src={`${githubPagesBasePath}/work/scroll/${project.shot}-phone.webp`} alt="" loading="lazy" decoding="async" draggable={false} />
