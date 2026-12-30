@@ -184,16 +184,25 @@ export default function PromotionalDirectorPage() {
             <p>
               Tunnel, Twilo, LIFE, Palladium, Limelight, Club USA, Roxy,
               Webster Hall, Centro-Fly, Groove Jet, Guesthouse Nightclub,
-              Spotlight Live, Expo, System, Wonder Bar and Tavern on the Green.
-              <strong style={{ display: "block", marginTop: "1em", color: "var(--paper)" }}>
-                If you ran New York nightlife, chances are I ran your promotions.
+              Spotlight Live, Expo, System, Wonder Bar and Tavern on the Green.{" "}
+              <strong style={{ color: "var(--paper)" }}>
+                I could go on and on. Let’s just say if you ran New York nightlife,
+                chances are I ran your promotions.
               </strong>
             </p>
           </article>
           <article>
             <span>04</span>
             <h3>Sniper Marketing</h3>
-            <p>Founded Sniper Marketing, featured in Newsday in 2005.</p>
+            <p>
+              I founded Sniper Marketing. Xbox, Diesel and Snapple were three
+              of our 100+ clients. We had street teams in over 40 cities.{" "}
+              <strong style={{ color: "var(--paper)" }}>
+                We called it guerrilla marketing. The agencies called it
+                unquantifiable. Today they call it experiential marketing,
+                and it has its own department.
+              </strong>
+            </p>
           </article>
         </div>
 
