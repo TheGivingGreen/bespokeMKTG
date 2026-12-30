@@ -3201,21 +3201,26 @@ footer{background:#050505;color:var(--paper)}
 .case-desk,.case-phone{position:relative;overflow:hidden;background:#0c0c0c;isolation:isolate}
 .case-desk{aspect-ratio:16/10;border-radius:8px;box-shadow:0 30px 60px -30px #0007}
 .case-phone{aspect-ratio:390/844;border-radius:clamp(14px,1.8vw,30px);box-shadow:0 30px 60px -30px #0007}
-.case-scroll{position:absolute;top:0;left:0;width:100%;height:auto;max-width:none;will-change:transform;transform:translateY(0)}
-@media(prefers-reduced-motion:no-preference){
- .case-scroll{animation:case-pan var(--dur,24s) cubic-bezier(.2,.5,.4,1) infinite alternate;animation-play-state:paused}
- .case-bar b{animation:case-thumb var(--dur,24s) cubic-bezier(.2,.5,.4,1) infinite alternate;animation-play-state:paused}
- .case.playing .case-bar b{animation-play-state:running}
- .case .case-visual:hover .case-bar b{animation-play-state:paused}
- .case.playing .case-scroll{animation-play-state:running}
- .case .case-visual:hover .case-scroll{animation-play-state:paused}
+.case-scroll{position:absolute;top:0;left:0;width:100%;height:auto;max-width:none;will-change:transform;user-select:none;-webkit-user-drag:none;transform:translateY(calc(var(--p,0) * var(--travel,0px) * -1))}
+/* Scroll-linked: the captures move with the page, on the compositor, from the moment the picture
+   enters until it leaves (5% to 95% of its pass through the screen). */
+@supports (animation-timeline: view()){
+ @media(prefers-reduced-motion:no-preference){
+  .case-visual{view-timeline:--case block}
+  .case:not(.js-p) .case-scroll{animation:case-pan linear both;animation-timeline:--case;animation-range:cover 5% cover 95%}
+  .case:not(.js-p) .case-bar b{animation:case-thumb linear both;animation-timeline:--case;animation-range:cover 5% cover 95%}
+ }
 }
-@keyframes case-pan{0%{transform:translateY(0)}96%,100%{transform:translateY(calc(var(--travel,0px) * -1))}}
-@keyframes case-thumb{0%{transform:translateY(0)}96%,100%{transform:translateY(var(--thumb-move,0%))}}
-/* A thin scroll bar on the desktop view shows it is a live page that scrolls, and where you are in it. */
-.case-bar{position:absolute;z-index:2;top:12px;bottom:12px;right:8px;width:4px;border-radius:2px;background:rgba(128,128,128,.35);pointer-events:none}
-.case-bar b{display:block;width:100%;height:var(--thumb,20%);border-radius:2px;background:var(--magenta)}
-@media(max-width:800px){.case-bar{top:8px;bottom:8px;right:5px;width:3px}}
+@keyframes case-pan{from{transform:translateY(0)}to{transform:translateY(calc(var(--travel,0px) * -1))}}
+@keyframes case-thumb{from{transform:translateY(0)}to{transform:translateY(var(--thumb-move,0%))}}
+/* The magenta bar is a real slider: drag it, or focus it and use the arrow keys. */
+.case-bar{position:absolute;z-index:2;top:12px;bottom:12px;right:8px;width:4px;border-radius:2px;background:rgba(128,128,128,.35);cursor:ns-resize;touch-action:none}
+.case-bar::before{content:"";position:absolute;inset:-6px -12px -6px -34px}
+.case-bar b{display:block;width:100%;height:var(--thumb,20%);border-radius:2px;background:var(--magenta);transform:translateY(calc(var(--p,0) * var(--thumb-move,0%)));transition:width .15s ease,margin .15s ease}
+.case-bar:hover b,.case-bar:focus-visible b,.dragging .case-bar b{width:8px;margin-left:-2px}
+.case-bar:focus-visible{outline:2px solid var(--magenta);outline-offset:4px}
+@media(pointer:fine){.case-desk,.case-phone{cursor:grab}.case.dragging .case-desk,.case.dragging .case-phone{cursor:grabbing}}
+@media(max-width:800px){.case-bar{top:8px;bottom:8px;right:auto;left:6px;width:3px}.case-bar::before{inset:-8px -38px -8px -14px}}
 @media(max-width:800px){
  .case-visual{display:block;position:relative;margin-bottom:calc(14vw + 22px)}
  .case-desk{border-radius:6px}

@@ -108,30 +108,125 @@ export default function Home() {
     return () => io.disconnect();
   }, []);
   useEffect(() => {
-    // Case studies: each capture glides down its real page while the card is on screen.
+    // Case studies: the captures scroll with the page. Where the browser supports scroll timelines
+    // (and motion is allowed), CSS drives this on the compositor so it never lags the page. Otherwise
+    // JavaScript sets --p on scroll. The magenta bar is a real slider; dragging it (or, with a mouse,
+    // the picture) takes over that card until it leaves the screen.
+    const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+    const motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cssDriven = motionOK && typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()");
     const cases = [...document.querySelectorAll<HTMLElement>(".case")];
     const imgs = [...document.querySelectorAll<HTMLImageElement>(".case-scroll")];
+    const manual = new Set<HTMLElement>();
     const measure = (img: HTMLImageElement) => {
       const box = img.parentElement;
       if (!box || !img.complete || !img.naturalWidth) return;
-      const travel = Math.max(0, img.getBoundingClientRect().height - box.clientHeight);
       const h = img.getBoundingClientRect().height;
       const thumb = Math.max(8, Math.min(100, (box.clientHeight / h) * 100));
-      box.style.setProperty("--travel", `${travel}px`);
-      box.style.setProperty("--dur", `${Math.min(46, Math.max(10, travel / 85))}s`);
+      box.style.setProperty("--travel", `${Math.max(0, h - box.clientHeight)}px`);
       box.style.setProperty("--thumb", `${thumb}%`);
       box.style.setProperty("--thumb-move", `${(100 / thumb - 1) * 100}%`);
     };
+    // Same window as the CSS animation-range (cover 5% to cover 95%).
+    const pageProgress = (c: HTMLElement) => {
+      const r = c.querySelector(".case-visual")!.getBoundingClientRect();
+      return clamp01(((innerHeight - r.top) / (innerHeight + r.height) - 0.05) / 0.9);
+    };
+    const report = (c: HTMLElement, p: number) => {
+      const bar = c.querySelector(".case-bar");
+      if (!bar) return;
+      const pct = Math.round(p * 100);
+      bar.setAttribute("aria-valuenow", String(pct));
+      bar.setAttribute("aria-valuetext", pct === 0 ? "Top of the page" : pct === 100 ? "Bottom of the page" : `${pct}% down the page`);
+    };
+    const setP = (c: HTMLElement, p: number) => { c.style.setProperty("--p", String(p)); report(c, p); };
+    const takeOver = (c: HTMLElement) => {
+      if (manual.has(c)) return;
+      manual.add(c);
+      c.classList.add("js-p");
+      setP(c, motionOK ? pageProgress(c) : Number(c.style.getPropertyValue("--p") || 0));
+    };
+    if (!cssDriven) cases.forEach((c) => { c.classList.add("js-p"); setP(c, motionOK ? pageProgress(c) : 0); });
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        cases.forEach((c) => {
+          if (manual.has(c)) return;
+          if (!motionOK) return;
+          const p = pageProgress(c);
+          if (cssDriven) report(c, p); else setP(c, p);
+        });
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    // Leaving the screen hands the card back to page scrolling.
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const c = e.target.closest<HTMLElement>(".case");
+      if (!c || e.isIntersecting || !manual.has(c) || !motionOK) return;
+      manual.delete(c);
+      if (cssDriven) c.classList.remove("js-p");
+    }), { threshold: 0 });
+    const cleanups: (() => void)[] = [];
+    cases.forEach((c) => {
+      const visual = c.querySelector<HTMLElement>(".case-visual");
+      const bar = c.querySelector<HTMLElement>(".case-bar");
+      if (visual) io.observe(visual);
+      if (!bar) return;
+      const fromPointer = (y: number) => {
+        const r = bar.getBoundingClientRect();
+        const thumb = (parseFloat(getComputedStyle(bar.parentElement!).getPropertyValue("--thumb")) || 20) / 100 * r.height;
+        return clamp01((y - r.top - thumb / 2) / Math.max(1, r.height - thumb));
+      };
+      const barDown = (e: PointerEvent) => {
+        e.preventDefault(); e.stopPropagation(); takeOver(c); bar.setPointerCapture(e.pointerId);
+        c.classList.add("dragging"); setP(c, fromPointer(e.clientY));
+      };
+      const barMove = (e: PointerEvent) => { if (bar.hasPointerCapture(e.pointerId)) setP(c, fromPointer(e.clientY)); };
+      const barUp = (e: PointerEvent) => { if (bar.hasPointerCapture(e.pointerId)) bar.releasePointerCapture(e.pointerId); c.classList.remove("dragging"); };
+      const key = (e: KeyboardEvent) => {
+        const now = Number(c.style.getPropertyValue("--p") || pageProgress(c));
+        const steps: Record<string, number> = { ArrowDown: 0.05, ArrowRight: 0.05, ArrowUp: -0.05, ArrowLeft: -0.05, PageDown: 0.2, PageUp: -0.2 };
+        let p: number | null = null;
+        if (e.key in steps) p = now + steps[e.key];
+        if (e.key === "Home") p = 0;
+        if (e.key === "End") p = 1;
+        if (p === null) return;
+        e.preventDefault(); takeOver(c); setP(c, clamp01(p));
+      };
+      bar.addEventListener("pointerdown", barDown);
+      bar.addEventListener("pointermove", barMove);
+      bar.addEventListener("pointerup", barUp);
+      bar.addEventListener("pointercancel", barUp);
+      bar.addEventListener("keydown", key);
+      // With a mouse, the pictures themselves can be dragged (touch keeps normal page scrolling).
+      const frames = [...c.querySelectorAll<HTMLElement>(".case-desk, .case-phone")];
+      frames.forEach((f) => {
+        let start = 0, startP = 0, travel = 1, active = false;
+        const down = (e: PointerEvent) => {
+          if (e.pointerType !== "mouse" || e.button !== 0 || (e.target as HTMLElement).closest(".case-bar")) return;
+          e.preventDefault(); takeOver(c); active = true; f.setPointerCapture(e.pointerId); c.classList.add("dragging");
+          start = e.clientY; startP = Number(c.style.getPropertyValue("--p") || 0);
+          travel = parseFloat(getComputedStyle(f).getPropertyValue("--travel")) || 1;
+        };
+        const move = (e: PointerEvent) => { if (active) setP(c, clamp01(startP - (e.clientY - start) / travel)); };
+        const up = () => { active = false; c.classList.remove("dragging"); };
+        f.addEventListener("pointerdown", down); f.addEventListener("pointermove", move);
+        f.addEventListener("pointerup", up); f.addEventListener("pointercancel", up);
+        cleanups.push(() => { f.removeEventListener("pointerdown", down); f.removeEventListener("pointermove", move); f.removeEventListener("pointerup", up); f.removeEventListener("pointercancel", up); });
+      });
+      cleanups.push(() => { bar.removeEventListener("pointerdown", barDown); bar.removeEventListener("pointermove", barMove); bar.removeEventListener("pointerup", barUp); bar.removeEventListener("pointercancel", barUp); bar.removeEventListener("keydown", key); });
+    });
     const onLoad = (e: Event) => measure(e.target as HTMLImageElement);
     imgs.forEach((img) => { img.addEventListener("load", onLoad); measure(img); });
-    const ro = new ResizeObserver(() => imgs.forEach(measure));
+    const ro = new ResizeObserver(() => { imgs.forEach(measure); onScroll(); });
     cases.forEach((c) => ro.observe(c));
-    // Start as soon as the picture itself is a little on screen, not the whole card.
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => e.target.closest(".case")?.classList.toggle("playing", e.isIntersecting));
-    }, { threshold: 0.12 });
-    cases.forEach((c) => { const v = c.querySelector(".case-visual"); if (v) io.observe(v); });
-    return () => { io.disconnect(); ro.disconnect(); imgs.forEach((img) => img.removeEventListener("load", onLoad)); };
+    return () => {
+      removeEventListener("scroll", onScroll); cancelAnimationFrame(frame); io.disconnect(); ro.disconnect();
+      imgs.forEach((img) => img.removeEventListener("load", onLoad)); cleanups.forEach((fn) => fn());
+    };
   }, []);
 
   return (
@@ -348,13 +443,25 @@ export default function Home() {
           {projects.filter((project) => !project.href).map((project) => (
             <article className={`project case ${project.className}`} key={project.number}>
               <p className="case-live" aria-hidden="true"><i />Live site<span>{project.page}</span></p>
-              <div className="case-visual" aria-hidden="true">
+              <div className="case-visual">
                 <div className="case-desk">
-                  <i className="case-bar"><b /></i>
-                  <img className="case-scroll" src={`${githubPagesBasePath}/work/scroll/${project.shot}-desktop.webp`} alt="" loading="lazy" decoding="async" />
+                  <div
+                    className="case-bar"
+                    role="slider"
+                    tabIndex={0}
+                    aria-label={`Scroll through the ${project.name} website`}
+                    aria-orientation="vertical"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={0}
+                    aria-valuetext="Top of the page"
+                  >
+                    <b />
+                  </div>
+                  <img className="case-scroll" src={`${githubPagesBasePath}/work/scroll/${project.shot}-desktop.webp`} alt="" loading="lazy" decoding="async" draggable={false} />
                 </div>
                 <div className="case-phone">
-                  <img className="case-scroll" src={`${githubPagesBasePath}/work/scroll/${project.shot}-phone.webp`} alt="" loading="lazy" decoding="async" />
+                  <img className="case-scroll" src={`${githubPagesBasePath}/work/scroll/${project.shot}-phone.webp`} alt="" loading="lazy" decoding="async" draggable={false} />
                 </div>
               </div>
               <div className="project-meta">
