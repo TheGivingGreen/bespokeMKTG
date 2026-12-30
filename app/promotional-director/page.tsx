@@ -171,7 +171,7 @@ export default function PromotionalDirectorPage() {
           <article>
             <span>01</span>
             <h3>Director of Promotions</h3>
-            <p>TAO Las Vegas. Groove Jet, Miami. Centro-Fly, New York.</p>
+            <p>Home Nightclub, St. Louis. Angad Arts Hotel, St. Louis. TAO Las Vegas. Groove Jet, Miami. Centro-Fly, New York.</p>
           </article>
           <article>
             <span>02</span>
@@ -182,14 +182,15 @@ export default function PromotionalDirectorPage() {
             <span>03</span>
             <h3>New York nightlife</h3>
             <p>
-              Tunnel, Twilo, Webster Hall and Lyricist Lounge. Founded Sniper
-              Marketing, featured in Newsday in 2005.
+              Tunnel, Twilo, LIFE, Palladium, Limelight, Club USA, Roxy,
+              Webster Hall, Centro-Fly, Groove Jet, Guesthouse Nightclub,
+              Spotlight Live, Expo, System, Wonder Bar and Tavern on the Green.
             </p>
           </article>
           <article>
             <span>04</span>
-            <h3>St. Louis</h3>
-            <p>Launched Home Nightclub at Ameristar St. Charles. Angad Arts Hotel.</p>
+            <h3>Sniper Marketing</h3>
+            <p>Founded Sniper Marketing, featured in Newsday in 2005.</p>
           </article>
         </div>
 
