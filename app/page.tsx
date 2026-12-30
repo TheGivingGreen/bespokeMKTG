@@ -321,7 +321,7 @@ export default function Home() {
               </h2>
 
               <figure className="room-beat">
-                <img src={`${githubPagesBasePath}/club/blue-room-full.jpg`} srcSet={`${githubPagesBasePath}/club/blue-room.jpg 1200w, ${githubPagesBasePath}/club/blue-room-full.jpg 2560w`} sizes="100vw" alt="Hands above a crowded dance floor under blue spotlights" />
+                <img src={`${githubPagesBasePath}/club/blue-room-full.jpg`} srcSet={`${githubPagesBasePath}/club/blue-room.jpg 1200w, ${githubPagesBasePath}/club/blue-room-full.jpg 2000w`} sizes="100vw" alt="Hands above a crowded dance floor under blue spotlights" />
               </figure>
             </div>
           </div>
