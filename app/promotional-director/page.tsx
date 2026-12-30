@@ -46,11 +46,11 @@ const processSteps = [
 ];
 
 const monthlyDeliverables = [
-  "Social and content",
-  "Weekly night promotion",
-  "Website updates",
-  "Ticketing and RSVP setup, available on select tiers",
-  "Reservation and catering inquiries answered online, available as a separately priced add on",
+  { title: "Social and content" },
+  { title: "Weekly night promotion" },
+  { title: "Website updates" },
+  { title: "Ticketing and RSVP setup, available on select tiers" },
+  { title: "Reservations and catering", detail: "We answer inquiries online for an additional fee." },
 ];
 
 export default function PromotionalDirectorPage() {
@@ -160,7 +160,7 @@ export default function PromotionalDirectorPage() {
 
         <figure className="mq" ref={room} id="marquee">
           <img src={githubPagesBasePath+"/events/marquee.jpg"} loading="lazy" decoding="async" alt="The holiday crowd on the dance floor at Marquee, seen from the balcony" />
-          <div className="mq-top"><b>bespoke <span>MKTG</span></b><small>Promotional Director</small></div>
+          <div className="mq-top"><b>bespoke <span>MKTG</span></b><small><span>Promotional</span> Director</small></div>
           <figcaption><strong>MARQUEE</strong>St. Louis, Missouri</figcaption>
         </figure>
         <p className="pd-career-label">
@@ -287,9 +287,12 @@ export default function PromotionalDirectorPage() {
           <h2>What you get<br />each month.</h2>
           <div className="pd-deliverable-list">
             {monthlyDeliverables.map((deliverable, index) => (
-              <article key={deliverable}>
+              <article key={deliverable.title}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{deliverable}</h3>
+                <div>
+                  <h3>{deliverable.title}</h3>
+                  {deliverable.detail && <p>{deliverable.detail}</p>}
+                </div>
               </article>
             ))}
           </div>

@@ -189,9 +189,8 @@ export function Venue(){
     <div id="venue-photos">
       <div className="venue-turn">
         <img aria-hidden={late} loading="lazy" decoding="async" src={base+'/club/skyline.jpg'} alt="Guests overlooking the St. Louis skyline at dusk" />
-        <img aria-hidden={!late} loading="lazy" decoding="async" src={base+'/concepts/crimson.jpg'} alt="Concept image, not a real event: a dance floor under crimson spotlights" />
+        <img aria-hidden={!late} loading="lazy" decoding="async" src={base+'/concepts/crimson.jpg'} alt="A dance floor under crimson spotlights" />
       </div>
-      <span className="concept-tag" aria-hidden="true">Concept</span>
     </div>
   </div>
 }
