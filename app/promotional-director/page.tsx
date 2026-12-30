@@ -164,7 +164,7 @@ export default function PromotionalDirectorPage() {
           <figcaption><strong>MARQUEE</strong>St. Louis, Missouri</figcaption>
         </figure>
         <p className="pd-career-label">
-          Selected career highlights from hundreds of venues nationwide.
+          Selected career highlights from more than 30 years working across hundreds of venues nationwide.
         </p>
 
         <div className="pd-credential-list">
