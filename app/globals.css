@@ -3301,3 +3301,5 @@ footer{background:#050505;color:var(--paper)}
     font-synthesis: none;
   }
 }
+/* Phone: the stacked monthly headings get a touch more line height so commas clear the line below (Arnold, round 4). */
+@media(max-width:800px){.pd-deliverable-list h3{line-height:1.04}}
