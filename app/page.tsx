@@ -182,17 +182,21 @@ export default function Home() {
         </p>
 
         <div className="eyes-layout">
-          <h2>
-            You get my
-            <br />
-            eyes on
-            <br />
-            everything.
-          </h2>
+          <div className="eyes-pin">
+            <div className="eyes-stage">
+              <h2>
+                You get my
+                <br />
+                eyes on
+                <br />
+                everything.
+              </h2>
 
-          <figure className="room-beat">
-            <img src={`${githubPagesBasePath}/club/blue-room.jpg`} alt="Hands above a crowded dance floor under blue spotlights" />
-          </figure>
+              <figure className="room-beat">
+                <img src={`${githubPagesBasePath}/club/blue-room.jpg`} alt="Hands above a crowded dance floor under blue spotlights" />
+              </figure>
+            </div>
+          </div>
           <div className="eyes-copy">
             <p>
               Most businesses can find people to make things. What they are
@@ -240,10 +244,6 @@ export default function Home() {
               <span className="discipline-number">{discipline.number}</span>
               <h3>{discipline.title}</h3>
               <p>{discipline.copy}</p>
-              <span
-                className="discipline-arrow ui-arrow ui-arrow-diagonal"
-                aria-hidden="true"
-              />
             </article>
           ))}
         </div>

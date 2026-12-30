@@ -128,7 +128,6 @@ export function Stage(){
       const title=phone ? ease((vh-a)/(vh*.6)) : ease((phase+.9)/.76)*(1-ease((phase-.12)/.55));
       eyes.style.setProperty('--title',String(title));
       eyes.style.setProperty('--club',String(reveal));
-      eyes.style.setProperty('--offset',Math.min(vh,Math.max(-vh,-a))+'px');
       root.style.setProperty('--show-progress',phase>2&&(!end||end.getBoundingClientRect().top>vh)?'1':'0');
       if(!w||!h||box.top>vh)return;
       if(!phone&&a<0){

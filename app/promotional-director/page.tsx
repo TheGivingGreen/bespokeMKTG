@@ -291,7 +291,6 @@ export default function PromotionalDirectorPage() {
               <article key={deliverable}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <h3>{deliverable}</h3>
-                <span className="ui-arrow ui-arrow-diagonal" aria-hidden="true" />
               </article>
             ))}
           </div>

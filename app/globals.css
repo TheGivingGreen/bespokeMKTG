@@ -714,12 +714,6 @@ button {
   transition: background 180ms ease, color 180ms ease, padding 180ms ease;
 }
 
-.discipline:hover {
-  padding-right: 18px;
-  padding-left: 18px;
-  background: var(--paper);
-  color: var(--ink);
-}
 
 .discipline-number {
   padding-top: 8px;
@@ -3180,3 +3174,21 @@ footer{background:#050505;color:var(--paper)}
 @keyframes scene-nudge{0%,100%{transform:none}40%{transform:translateX(8px)}70%{transform:translateX(-2px)}}
 @media(prefers-reduced-motion:reduce){.scene-go svg{transition:none}.project-card-link:is(:hover,:focus-visible) .scene-go svg{transform:none}}
 @media(max-width:800px){.promo-card-bottom .scene-go{width:56px;height:56px}.scene-go svg{width:26px;height:26px}}
+/* Headline and club photo are pinned by the browser with sticky positioning instead of a scroll-driven
+   JavaScript offset, which lagged a frame behind wheel scrolling and made them shake. Same positions:
+   the stage starts one screen above the section and pins for two screens. */
+.eyes-pin,.eyes-stage{display:contents}
+@media(min-width:801px){
+ .running .eyes-section{display:flow-root}
+ .running .eyes-pin{display:block;margin-top:-100svh;height:300svh}
+ .running .eyes-stage{display:block;position:sticky;top:0;height:100svh}
+ .running .eyes-stage h2{position:absolute;top:0;left:0;right:0;margin:0}
+ .running .eyes-stage .room-beat{position:absolute;top:0}
+}
+/* Service rows and monthly deliverables are information, not links: no arrow, no click cue. */
+.discipline{grid-template-columns:72px minmax(350px,.82fr) minmax(520px,1.18fr)}
+.pd-deliverable-list article{grid-template-columns:42px 1fr}
+@media(min-width:801px) and (max-width:1500px){.discipline{grid-template-columns:62px minmax(300px,.82fr) minmax(440px,1.18fr)}}
+@media(min-width:801px) and (max-width:1099px){.discipline{grid-template-columns:50px minmax(240px,.85fr) minmax(320px,1.15fr)}}
+@media(max-width:800px){.discipline{grid-template-columns:34px 1fr}.discipline p{grid-column:2}.pd-deliverable-list article{grid-template-columns:28px 1fr}}
+
