@@ -10,9 +10,18 @@ function ease(v:number) {
 
 // Source coordinates in the 1770 × 365 transparent lineup.
 // The head, eyes, fleece and buckle are always a single untouched source region.
-function flock(ctx:CanvasRenderingContext2D, photo:HTMLImageElement,
+// The black sheep has its own 6x master (public/sheep/black-sheep.webp, 1296 x 2190):
+// bow tie, separated legs, and enough detail for the close-up. Until it loads, the lineup is used.
+const K=6;
+function black(ctx:CanvasRenderingContext2D, photo:HTMLImageElement, hi:HTMLImageElement|null,
+  sx:number,sy:number,sw:number,sh:number,dx:number,dy:number,dw:number,dh:number){
+  if(hi&&hi.complete&&hi.naturalWidth===216*K) ctx.drawImage(hi,(sx-765)*K,sy*K,sw*K,sh*K,dx,dy,dw,dh);
+  else ctx.drawImage(photo,sx,sy,sw,sh,dx,dy,dw,dh);
+}
+function flock(ctx:CanvasRenderingContext2D, photo:HTMLImageElement, hi:HTMLImageElement|null,
   w:number,h:number,part:number,stride:number,close:number,phone:boolean) {
   ctx.clearRect(0,0,w,h);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   const scale=Math.min(w*(phone?1.03:.94)/1770,h*(phone?.50:.43)/365);
   const x=w/2, y=h-365*scale;
   // Outer sheep clear the way first. Each moves on its own arc and timing.
@@ -40,7 +49,7 @@ function flock(ctx:CanvasRenderingContext2D, photo:HTMLImageElement,
   ctx.translate(x+lift*size*3,(h-180*size-18*size*stride+Math.abs(lift)*size*2)*(1-close)+h*.5*close);
   ctx.scale(size*zoom,size*zoom);
   ctx.translate(-880,-185-18*close);
-  if(stride===0) ctx.drawImage(photo,765,0,216,365,765,0,216,365);
+  if(stride===0) black(ctx,photo,hi,765,0,216,365,765,0,216,365);
   else {
     // Diagonal stance pairs. Knees flex on the returning step only.
     const gait=ease(stride*8);
@@ -62,15 +71,15 @@ function flock(ctx:CanvasRenderingContext2D, photo:HTMLImageElement,
         ctx.lineTo(foot+width*.54,248+len);ctx.lineTo(knee+width*.72,248+len*.54);
         ctx.lineTo(start+width,232);ctx.fill();
         ctx.save();ctx.clip();ctx.globalAlpha=rear?.32:.6;
-        ctx.drawImage(photo,850,276,51,60,start-width*1.35,240,width*2.7,len+10);
+        black(ctx,photo,hi,847,276,18,60,start-width*1.35,240,width*2.7,len+10);
         ctx.restore();
         ctx.fillStyle='#131213';ctx.beginPath();ctx.ellipse(foot,248+len,width*.61,4,0,0,Math.PI*2);ctx.fill();
       }
     }
     ctx.save();ctx.beginPath();ctx.rect(765,0,216,253);ctx.ellipse(880,238,67,36,0,0,Math.PI*2);ctx.clip();
-    ctx.drawImage(photo,765,0,216,365,765,0,216,365);ctx.restore();
+    black(ctx,photo,hi,765,0,216,365,765,0,216,365);ctx.restore();
     ctx.globalAlpha=1-gait;
-    ctx.drawImage(photo,765,253,216,112,765,253,216,112);
+    black(ctx,photo,hi,765,253,216,112,765,253,216,112);
     ctx.globalAlpha=1;
   }
   ctx.restore();
@@ -146,8 +155,10 @@ export function Stage(){
       const exit=phone?ease((pos-.48)/.37):ease((phase+.94)/.80);
       canvas.style.opacity=String((1-exit)*(phone?1:1));
       hero.toggleAttribute('data-deep',!phone&&pos>.32);
-      flock(ctx,poster,w,h,part,stride,close,phone);
+      flock(ctx,poster,hi,w,h,part,stride,close,phone);
     }
+    const hi=reduce.matches?null:new Image();
+    if(hi){hi.decoding='async';hi.addEventListener('load',request);hi.src=base+'/sheep/black-sheep.webp';}
     poster?.addEventListener('load',request);
     addEventListener('scroll',request,{passive:true});addEventListener('resize',request);
     reduce.addEventListener('change',request);request();

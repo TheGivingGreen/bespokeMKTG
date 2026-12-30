@@ -1,7 +1,7 @@
 "use client";
 
 import { Stage } from "./stage";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -92,6 +92,17 @@ const projects = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const scene = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // Make a Scene: one gentle arrow nudge the first time the card is mostly on screen.
+    const el = scene.current;
+    if (!el || !window.IntersectionObserver) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.intersectionRatio >= 0.6) { el.classList.add("nudge"); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <main>
@@ -256,8 +267,8 @@ export default function Home() {
         <div className="projects">
           {projects.map((project) =>
             project.href ? (
-            <article className={`project ${project.className}`} key={project.number}>
-              <a className="project-card-link" href={`${githubPagesBasePath}${project.href}`}>
+            <article className={`project ${project.className}`} key={project.number} ref={scene}>
+              <a className="project-card-link" href={`${githubPagesBasePath}${project.href}`} aria-label="Make a scene: see the Promotional Director">
                 <div className="project-visual promo-card">
                   <div className="promo-card-top">
                     <span>{project.name}</span>
@@ -277,7 +288,11 @@ export default function Home() {
                   <span className="promo-card-corner" aria-hidden="true" />
                   <div className="promo-card-bottom" aria-hidden="true">
                     <i />
-                    <span className="ui-arrow ui-arrow-horizontal" />
+                    <span className="scene-go">
+                      <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" />
+                      </svg>
+                    </span>
                   </div>
                 </div>
                 <div className="project-meta">
@@ -415,7 +430,7 @@ export default function Home() {
 
       <section className="contact-section" id="contact">
         <div className="contact-sheep" aria-hidden="true">
-          <div className="solo"><img src={`${githubPagesBasePath}/bespoke-sheep-lineup-transparent.png`} alt="" /></div>
+          <div className="solo"><img src={`${githubPagesBasePath}/sheep/black-sheep.webp`} alt="" loading="lazy" decoding="async" /></div>
         </div>
         <div className="contact-content">
           <span className="contact-label">05 / Your move</span>
