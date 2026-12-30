@@ -433,7 +433,7 @@ export default function Home() {
         </div>
 
         <div className="work-intro">
-          <h2>Four businesses.<br />None of them interchangeable.</h2>
+          <h2>Four brands.<br />No two alike.</h2>
           <p>
             Different industries, different problems. Every project starts with
             the business in front of me and ends as something only that
