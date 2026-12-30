@@ -3268,4 +3268,16 @@ footer{background:#050505;color:var(--paper)}
 #venue-photos{position:relative}
 .concept-tag{position:absolute;z-index:3;left:14px;bottom:14px;padding:6px 10px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .4s ease;pointer-events:none}
 #venue-switch[data-side="late"] .concept-tag{opacity:1}
+/* Blue crowd shot as a full-screen beat (Ozzie, Dec 30): edge to edge, with a slow push-in as it
+   arrives. Same pin and timing as before; only the frame changed. */
+.room-beat img,[data-theme=night] .room-beat img{width:100%;height:100svh;object-fit:cover;object-position:50% 55%}
+.room-beat{min-height:0}
+@media(min-width:801px){
+ .running .eyes-stage .room-beat{left:0;right:0;width:100%;height:100%;overflow:hidden;transform:none}
+ .running .eyes-stage .room-beat img{width:100%;height:100%}
+}
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+ .running .eyes-stage .room-beat img{transform:scale(calc(1.08 - .08 * var(--club,1)));will-change:transform}
+}
+@media(max-width:800px){.room-beat{margin:0;left:0;width:100%;transform:none}.room-beat img{height:100svh}}
 
