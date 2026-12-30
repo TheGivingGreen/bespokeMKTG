@@ -38,10 +38,10 @@ export const metadata: Metadata = {
     description: homeDescription,
     images: [
       {
-        url: `${githubPagesBasePath}/og/home.jpg`,
+        url: `${githubPagesBasePath}/og/make-a-scene.jpg`,
         width: 1200,
         height: 630,
-        alt: "bespoke MKTG: Nothing about your brand gets recycled.",
+        alt: "Make a scene. The bespoke MKTG black sheep in sunglasses and a magenta bow tie.",
       },
     ],
   },
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "bespoke MKTG | Nothing about your brand gets recycled",
     description: homeDescription,
-    images: [`${githubPagesBasePath}/og/home.jpg`],
+    images: [`${githubPagesBasePath}/og/make-a-scene.jpg`],
   },
   description:
     "Senior creative direction for brands that refuse to look like everyone else. 30+ years in nightlife, hospitality and experiential marketing.",
