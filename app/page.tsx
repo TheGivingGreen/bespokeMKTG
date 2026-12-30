@@ -353,15 +353,14 @@ export default function Home() {
           <h2>IT ALL HAS TO<br />FEEL LIKE YOU.</h2>
           <div className="services-manifesto">
             <div className="services-drumbeat">
-              <p>Brand direction. Feels like you.</p>
-              <p>Marketing strategy. Feels like you.</p>
-              <p>Social &amp; content. Feels like you.</p>
-              <p>Campaigns &amp; experiences. Feels like you.</p>
-              <p>Websites &amp; digital. Feels like you.</p>
+              <p>Brand direction. Looks like you.</p>
+              <p>Marketing strategy. Thinks like you.</p>
+              <p>Social &amp; content. Sounds like you.</p>
+              <p>Campaigns &amp; experiences. Shows up like you.</p>
+              <p>Websites &amp; digital. Works like you.</p>
             </div>
             <div className="services-declarations">
-              <p className="services-thesis">The brand is yours. It should sound like it.</p>
-              <p className="services-thesis">Where you spend says who you are. It should say you.</p>
+              <p className="services-thesis">If any of it could belong to somebody else, it isn&apos;t finished.</p>
             </div>
           </div>
         </div>
