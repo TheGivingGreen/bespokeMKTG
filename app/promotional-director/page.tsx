@@ -26,22 +26,22 @@ const processSteps = [
   {
     number: "01",
     title: "Brand Extraction",
-    copy: "We pull the real personality, audience, strengths and opportunities out of the business you already built.",
+    copy: "I pull the real personality, audience, strengths and opportunities out of the business you already built.",
   },
   {
     number: "02",
     title: "Night Identity",
-    copy: "Each selected night gets a name, a look and a platform plan. People know what is happening and why they should be there. Night Identities are established during the Promotional System Build. The monthly retainer promotes established nights.",
+    copy: "Each night you choose gets a name, a look and a platform plan, so people know what's happening and why they should be there. Identities are set during the Promotional System Build. The monthly retainer promotes the nights already established.",
   },
   {
     number: "03",
     title: "Hero Library Shoot",
-    copy: "A separately priced shoot builds the core photo and video library your venue needs to promote its food, drinks, crowd and nights.",
+    copy: "A separately priced shoot builds the photo and video library your venue needs to sell its food, drinks, crowd and nights.",
   },
   {
     number: "04",
     title: "30 Day Calendar",
-    copy: "The first month is mapped before the work starts moving. Every post, promotion, update and call to action has a job.",
+    copy: "The first month is mapped before anything moves. Every post, promotion, update and call to action has a job.",
   },
 ];
 
@@ -50,7 +50,7 @@ const monthlyDeliverables = [
   { title: "Weekly night promotion" },
   { title: "Website updates" },
   { title: "Ticketing and RSVP setup, available on select tiers" },
-  { title: "Reservations and catering", detail: "We answer inquiries online for an additional fee." },
+  { title: "Reservations and catering", detail: "Reservation and catering inquiries answered for you. Available as an add-on." },
 ];
 
 export default function PromotionalDirectorPage() {
@@ -109,12 +109,12 @@ export default function PromotionalDirectorPage() {
             <em>Without the salary.</em>
           </h1>
           <div className="pd-hero-bottom">
-            <p>30 years of filling rooms, now running your nights.</p>
+            <p>30+ years of filling rooms, now running your nights.</p>
             <a
               className="pd-button pd-button-light"
               href={bookingHref}
             >
-              Book a 30 minute walkthrough
+              Book a 30-minute walkthrough
               <span className="ui-arrow ui-arrow-horizontal" aria-hidden="true" />
             </a>
           </div>
@@ -125,20 +125,20 @@ export default function PromotionalDirectorPage() {
       <section className="pd-problem pd-section" id="problem">
         <div className="pd-section-label">
           <span>02 / The problem</span>
-          <span>The venue cannot promote itself</span>
+          <span>The venue can&apos;t promote itself</span>
         </div>
         <div className="pd-problem-grid">
           <h2>Great nights.<br />Nobody knows.</h2>
           <div className="pd-large-copy">
             <p>
-              Independent venues have great nights nobody knows about. No
-              marketing staff. Inconsistent social. A website nobody has
-              touched in a year.
+              Independent venues throw great nights that nobody hears about. No
+              marketing staff. Social that shows up when someone remembers. A
+              website nobody has touched in a year.
             </p>
             <p>
-              You do not need another person waiting for instructions. You need
-              senior promotional direction without adding another full time
-              salary to payroll.
+              You don&apos;t need another person waiting for instructions. You
+              need senior promotional direction without another full-time
+              salary on payroll.
             </p>
           </div>
         </div>
@@ -250,10 +250,9 @@ export default function PromotionalDirectorPage() {
         <div className="pd-process-intro">
           <h2>Four moves.<br />Then every month.</h2>
           <p>
-            The separately priced Promotional System Build creates the
-            foundation before the retainer begins. The Hero Library Shoot is
-            priced separately. Then the ongoing monthly work keeps the nights
-            visible, the calendar moving and every channel current.
+            The Promotional System Build comes first and is priced on its own,
+            and so is the Hero Library Shoot. Then the monthly retainer keeps
+            the nights visible, the calendar moving and every channel current.
           </p>
         </div>
         <div className="pd-process-grid">
@@ -289,16 +288,16 @@ export default function PromotionalDirectorPage() {
             <span>Before 10pm</span>
             <h3>Regulars and food.</h3>
             <p>
-              The people who come for the kitchen, the neighborhood, the drinks
-              and the place they already trust.
+              The people who come for the kitchen, the neighborhood and the
+              place they already trust.
             </p>
           </article>
           <article>
             <span>After 10pm</span>
             <h3>The night crowd.</h3>
             <p>
-              The people choosing where the energy is, what the night means and
-              who they want to be around.
+              The people deciding where the energy is and who they want to be
+              around.
             </p>
           </article>
         </div>
@@ -329,9 +328,9 @@ export default function PromotionalDirectorPage() {
       <section className="pd-final" id="contact">
         <div>
           <span>07 / Your move</span>
-          <h2>You already know<br />something isn&apos;t working.</h2>
+          <h2>You already know<br />which nights aren&apos;t working.</h2>
           <a className="pd-button pd-button-dark" href={bookingHref}>
-            Book a 30 minute walkthrough
+            Book a 30-minute walkthrough
             <span className="ui-arrow ui-arrow-horizontal" aria-hidden="true" />
           </a>
         </div>

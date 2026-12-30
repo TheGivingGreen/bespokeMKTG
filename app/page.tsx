@@ -15,22 +15,22 @@ const disciplines = [
   {
     number: "02",
     title: "Marketing Strategy",
-    copy: "Clear direction for what you should say, where you should say it, and what is actually worth spending money on.",
+    copy: "Clear direction on what to say, where to say it, and what's actually worth spending money on.",
   },
   {
     number: "03",
     title: "Social & Content",
-    copy: "A social presence that sounds, looks, and behaves like your brand instead of a content calendar anyone could have posted.",
+    copy: "A social presence that sounds, looks and acts like your brand, not like a content calendar anyone could have posted.",
   },
   {
     number: "04",
     title: "Campaigns & Experiences",
-    copy: "Creative concepts, promotions, events, activations, and real-world moments designed to make people feel something.",
+    copy: "Concepts, promotions, events and activations built to make people feel something, then do something.",
   },
   {
     number: "05",
     title: "Websites & Digital",
-    copy: "Websites and digital touchpoints that bring the strategy, identity, voice, and customer experience together.",
+    copy: "Websites and digital touchpoints where strategy, identity, voice and customer experience finally show up together.",
   },
 ];
 
@@ -62,8 +62,8 @@ const projects = [
   {
     number: "03",
     name: "Caviar Louie",
-    category: "Brand / Website / Search",
-    copy: "St. Louis' first premier mobile caviar cart, launched with a complete website, seven occasion pages and a brand identity kit.",
+    category: "Brand / Website / Store / Social",
+    copy: "St. Louis' first premier mobile caviar cart, launched with a complete website, seven occasion pages, a brand identity kit, an online store, and social media consulting.",
     className: "caviar",
     mark: "WE COME TO YOU",
     shot: "caviar",
@@ -75,7 +75,7 @@ const projects = [
     number: "04",
     name: "Cornerstone Construction",
     category: "Identity / Digital / Market Presence",
-    copy: "A construction company shaped into a cohesive identity across its website, social presence, business materials, and market presentation.",
+    copy: "A construction company with one identity that holds across its website, social, business materials and market presentation.",
     className: "cornerstone",
     mark: "FOUNDATION",
     shot: "cornerstone",
@@ -87,7 +87,7 @@ const projects = [
     number: "05",
     name: "Promotional Director",
     category: "Promotion / Activation / Participation",
-    copy: "Building promotions, events, environments, and customer experiences that move people from attention to participation.",
+    copy: "Promotions, events, environments and customer experiences that turn attention into people actually showing up.",
     className: "promo-director",
     mark: "MAKE A SCENE.",
     href: "/promotional-director/",
@@ -284,12 +284,12 @@ export default function Home() {
 
           <div className="hero-copy">
             <p>
-              <span>More than 30 years of experiential</span>
-              <span>marketing and hospitality experience,</span>
-              <span>focused directly on your brand.</span>
+              <span>30+ years of nightlife, hospitality</span>
+              <span>and experiential marketing,</span>
+              <span>pointed at one brand. Yours.</span>
             </p>
             <a className="hero-cta" href="#approach">
-              See how we work
+              See how I work
               <span className="ui-arrow ui-arrow-horizontal" aria-hidden="true" />
             </a>
           </div>
@@ -327,16 +327,17 @@ export default function Home() {
           </div>
           <div className="eyes-copy">
             <p>
-              Most businesses can find people to make things. What they are
-              missing is someone experienced enough to see the whole picture
-              and keep every part moving in the same direction.
+              Plenty of people can make things. Very few can see the whole
+              picture and keep every piece pulling the same way.
             </p>
             <p>
-              That is where I come in. I oversee the brand, the voice, the
-              creative, the social presence, and the marketing behind it. You
-              get senior judgment and creative direction applied
-              directly to your business, without having to build an entire
-              marketing department to get it.
+              That&apos;s where I come in. I run the brand, the voice, the
+              creative, the social and the marketing behind it, so you get
+              senior judgment without building a marketing department.
+            </p>
+            <p>
+              Tunnel, Twilo and Expo taught me how to fill a floor. Then I took
+              it to the streets for brands like Snapple, T-Mobile and Diesel.
             </p>
           </div>
         </div>
@@ -345,7 +346,7 @@ export default function Home() {
       </div>
       <section className="services-section" id="services">
         <div className="section-label light">
-          <span>02 / What we do</span>
+          <span>02 / What I do</span>
           <span>Connected by one point of view</span>
         </div>
 
@@ -432,11 +433,11 @@ export default function Home() {
         </div>
 
         <div className="work-intro">
-          <h2>The work<br />speaks bespoke.</h2>
+          <h2>Four businesses.<br />None of them interchangeable.</h2>
           <p>
-            Different industries. Different challenges. Different answers.
-            Every project begins with the business in front of us, then becomes
-            something only that business could own.
+            Different industries, different problems. Every project starts with
+            the business in front of me and ends as something only that
+            business could own.
           </p>
         </div>
 
@@ -499,7 +500,7 @@ export default function Home() {
 
       <section className="system-section" id="system">
         <div className="section-label light">
-          <span>04 / How we work</span>
+          <span>04 / How I work</span>
           <span>Original without improvising</span>
         </div>
 
@@ -517,11 +518,10 @@ export default function Home() {
             <span>01</span>
             <h3>See the whole picture</h3>
             <p>
-              Before a single pixel gets touched, we run a deep brand
-              discovery. The business, the audience, the competitors, the
-              decisions already in play. The work starts with a 60-question
-              process built specifically for you. Not a template. Not a form.
-              A system designed to surface what makes you actually different.
+              Before anything gets designed, I run a deep brand discovery. Your
+              business, your audience, your competitors, the decisions already
+              in play. It starts with 60 questions written for you, and we keep
+              going until we find what makes you different.
             </p>
           </article>
           <article>
@@ -529,34 +529,33 @@ export default function Home() {
             <h3>
               Own
               <br />
-              Your answer
+              your answer
             </h3>
             <p>
-              Everything that comes out of discovery gets reconciled into a
-              single canonical document. Your brand voice, your rules, your
-              vocabulary, what you never say, and who you are always talking
-              to. This is the operating system. Every decision from here lives
-              inside it.
+              Everything from discovery gets boiled down into one document. Your
+              voice, your rules, your vocabulary, what you never say, and who
+              you&apos;re always talking to. That&apos;s the operating system,
+              and every decision after it lives inside.
             </p>
           </article>
           <article>
             <span>03</span>
             <h3>Build it as one system</h3>
             <p>
-              Identity, website, copy, content, campaigns. Built together so
-              they behave like one brand. Not handed off to separate vendors
-              who have never spoken to each other. One creative mind on all of
-              it, start to finish.
+              Identity, website, copy, content, campaigns, built together so
+              they behave like one brand. No separate vendors who&apos;ve never
+              spoken to each other. One creative mind on all of it, start to
+              finish.
             </p>
           </article>
           <article>
             <span>04</span>
             <h3>Keep my eyes on it</h3>
             <p>
-              The relationship does not end at launch. The brand intelligence
-              we built together becomes the engine for everything that comes
-              next. Content, campaigns, new channels, new products. The system
-              keeps working because the foundation was built to last.
+              I don&apos;t disappear at launch. What we built in discovery drives
+              everything that comes next: content, campaigns, new channels, new
+              products. The foundation was built to last, so the work keeps
+              going.
             </p>
           </article>
         </div>
@@ -579,7 +578,7 @@ export default function Home() {
             <span>That&apos;s why you&apos;re here.</span>
           </p>
           <a href="mailto:ozzie@bespoke-mktg.com">
-            Start a conversation
+            Tell me what isn&apos;t working.
             <span className="ui-arrow ui-arrow-diagonal" aria-hidden="true" />
           </a>
         </div>

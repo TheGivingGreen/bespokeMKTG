@@ -26,15 +26,15 @@ const geistMono = Geist_Mono({
 const siteUrl = process.env.URL ?? "https://bespoke-mktg.com";
 
 const homeDescription =
-  "Original brand direction, marketing strategy, social content, campaigns, experiences, and websites shaped by more than 30 years of creative judgment.";
+  "Senior creative direction for brands that refuse to look like everyone else. 30+ years in nightlife, hospitality and experiential marketing.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "bespoke MKTG | Nothing About You Gets Recycled",
+  title: "bespoke MKTG | Nothing about your brand gets recycled",
   openGraph: {
     type: "website",
     siteName: "bespoke MKTG",
-    title: "bespoke MKTG | Nothing About Your Brand Gets Recycled",
+    title: "bespoke MKTG | Nothing about your brand gets recycled",
     description: homeDescription,
     images: [
       {
@@ -47,12 +47,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "bespoke MKTG | Nothing About Your Brand Gets Recycled",
+    title: "bespoke MKTG | Nothing about your brand gets recycled",
     description: homeDescription,
     images: [`${githubPagesBasePath}/og/home.jpg`],
   },
   description:
-    "Original brand direction, marketing strategy, social content, campaigns, experiences, and websites shaped by more than 30 years of creative judgment.",
+    "Senior creative direction for brands that refuse to look like everyone else. 30+ years in nightlife, hospitality and experiential marketing.",
   icons: {
     icon: `${githubPagesBasePath}/favicon.svg`,
     shortcut: `${githubPagesBasePath}/favicon.svg`,
