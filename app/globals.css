@@ -3288,9 +3288,13 @@ footer{background:#050505;color:var(--paper)}
 
 @media (max-width: 800px) {
   .scene-section { display: flow-root; }
+  .pd-crowds-close { padding-top: 32px; font-size: min(17.8vw, 100px); }
+  .pd-final h2 { font-size: min(18vw, 108px); }
   .pd-hero h1 { font-size: min(calc((100vw - 40px) * .18), 100px); }
   :is(.hero, .pd-hero) h1,
   :is(.eyes-section, .services-section, .work-section, .system-section, .contact-section, .pd-section, .pd-final) h2,
+  .eyes-section .eyes-layout h2, .pd-crowds-close,
+  :is(.discipline, .project-meta, .system-grid, .pd-credential-list, .pd-deliverable-list, .pd-crowd-grid, .pd-process-grid) h3,
   .work-close, .promo-card .promo-card-line {
     line-height: .96;
     letter-spacing: -.012em;

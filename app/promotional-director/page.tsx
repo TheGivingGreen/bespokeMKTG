@@ -171,12 +171,26 @@ export default function PromotionalDirectorPage() {
           <article>
             <span>01</span>
             <h3>Director of Promotions</h3>
-            <p>Home Nightclub, St. Louis. Angad Arts Hotel, St. Louis. TAO Las Vegas. Groove Jet, Miami. Centro-Fly, New York.</p>
+            <p>
+              Home Nightclub, St. Louis. Angad Arts Hotel, St. Louis. TAO Las Vegas. Groove Jet, Miami. Centro-Fly, New York.{" "}
+              <strong style={{ color: "var(--paper)" }}>
+                Staffing, programming, partnerships, promotional teams, content direction
+                and social media management. All of it shapes the culture of a venue.
+                The funny thing about nightlife is how much of the work happens during the day.
+              </strong>
+            </p>
           </article>
           <article>
             <span>02</span>
             <h3>Director of VIP Distribution</h3>
-            <p>Hamptons Magazine, BlackBook, Manhattan File and Zink.</p>
+            <p>
+              Hamptons Magazine, BlackBook, Manhattan File and Zink.{" "}
+              <strong style={{ color: "var(--paper)" }}>
+                We blanketed Manhattan and the Hamptons, from newsstands and modeling
+                agencies to the right coffee tables. A bartender could be just as
+                influential as the executive buying the back cover. We knew which bartender.
+              </strong>
+            </p>
           </article>
           <article>
             <span>03</span>
