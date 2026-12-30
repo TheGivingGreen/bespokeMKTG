@@ -1,5 +1,6 @@
 "use client";
 
+import { Stage } from "./stage";
 import { useState } from "react";
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -40,7 +41,7 @@ const projects = [
     copy: "A charity golf event built into a complete brand, merchandise platform, digital experience, and growing community.",
     className: "giving-green",
     mark: "FORE GOOD",
-    shot: "/work/giving-green.jpg",
+    shot: null,
     url: "https://thegivinggreen.org",
     urlLabel: "thegivinggreen.org",
   },
@@ -94,6 +95,8 @@ export default function Home() {
 
   return (
     <main>
+      <Stage />
+      <div className="opening">
       <section className="hero" id="top">
         <header className="site-header">
           <a className="wordmark" href="#top" aria-label="bespoke MKTG home">
@@ -129,10 +132,11 @@ export default function Home() {
           <span className="ui-arrow ui-arrow-horizontal" aria-hidden="true" />
         </a>
 
-        <p className="hero-rail">Independent creative agency / 2026</p>
+        <p className="hero-rail">Independent creative agency / 2027</p>
         <span className="hero-cross hero-cross-left" aria-hidden="true">+</span>
         <span className="hero-cross hero-cross-top" aria-hidden="true">+</span>
 
+        <a className="skip-film" href="#approach">Skip motion</a>
         <div className="hero-grid">
           <h1>
             <span>Nothing about your</span>
@@ -152,6 +156,7 @@ export default function Home() {
           </div>
         </div>
 
+        <canvas className="walk" aria-hidden="true" />
         <div className="hero-art" aria-hidden="true">
           <img src={`${githubPagesBasePath}/bespoke-sheep-lineup-transparent.png`} alt="" />
         </div>
@@ -159,7 +164,7 @@ export default function Home() {
         <span className="hero-corner" aria-hidden="true">⌟</span>
       </section>
 
-      <section className="eyes-section" id="approach">
+      <section className="eyes-section" id="approach" tabIndex={-1}>
         <p className="eyes-eyebrow">
           <span>Senior direction.</span>
           <strong>Direct access.</strong>
@@ -174,6 +179,9 @@ export default function Home() {
             everything.
           </h2>
 
+          <figure className="room-beat">
+            <img src={`${githubPagesBasePath}/club/blue-room.jpg`} alt="Hands above a crowded dance floor under blue spotlights" />
+          </figure>
           <div className="eyes-copy">
             <p>
               Most businesses can find people to make things. What they are
@@ -191,6 +199,7 @@ export default function Home() {
         </div>
       </section>
 
+      </div>
       <section className="services-section" id="services">
         <div className="section-label light">
           <span>02 / What we do</span>
@@ -406,7 +415,7 @@ export default function Home() {
 
       <section className="contact-section" id="contact">
         <div className="contact-sheep" aria-hidden="true">
-          <img src={`${githubPagesBasePath}/bespoke-sheep-hero.png`} alt="" />
+          <div className="solo"><img src={`${githubPagesBasePath}/bespoke-sheep-lineup-transparent.png`} alt="" /></div>
         </div>
         <div className="contact-content">
           <span className="contact-label">05 / Your move</span>

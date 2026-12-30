@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Venue } from "../stage";
+import { useState, useEffect, useRef } from "react";
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -52,6 +53,16 @@ const monthlyDeliverables = [
 ];
 
 export default function PromotionalDirectorPage() {
+  const room=useRef<HTMLElement>(null);
+  useEffect(()=>{
+    const panel=room.current;
+    if(!panel || !window.IntersectionObserver)return;
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.intersectionRatio>=.55){panel.classList.add("active");observer.disconnect();}
+    },{threshold:.55});
+    observer.observe(panel);
+    return ()=>observer.disconnect();
+  },[]);
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -147,6 +158,11 @@ export default function PromotionalDirectorPage() {
           </p>
         </div>
 
+        <figure className="mq" ref={room} id="marquee">
+          <img src={githubPagesBasePath+"/events/marquee.jpg"} loading="lazy" decoding="async" alt="The holiday crowd on the dance floor at Marquee, seen from the balcony" />
+          <div className="mq-top"><b>bespoke <span>MKTG</span></b><small>Promotional Director</small></div>
+          <figcaption><strong>MARQUEE</strong>St. Louis, Missouri</figcaption>
+        </figure>
         <p className="pd-career-label">
           Selected career highlights from more than 30 years working across
           hundreds of venues nationwide.
@@ -179,8 +195,14 @@ export default function PromotionalDirectorPage() {
         </div>
 
         <figure className="pd-rooms">
+          <div className="night-strip">
+            {["decks","blue-room","line"].map(file=>{
+              const shot=eventPhotos.find(photo=>photo.file===file)!;
+              return <img key={file} src={githubPagesBasePath+"/events/"+file+".jpg"} alt={shot.alt} loading="lazy" />;
+            })}
+          </div>
           <div className="pd-rooms-grid">
-            {eventPhotos.map((photo) => (
+            {eventPhotos.filter(photo=>!["decks","blue-room","line"].includes(photo.file)).map((photo) => (
               <img
                 key={photo.file}
                 className={`pd-room pd-room-${photo.file}`}
@@ -235,6 +257,7 @@ export default function PromotionalDirectorPage() {
           <p>Two Crowd Theory</p>
           <h2>Before 10pm.<br /><em>After 10pm.</em></h2>
         </div>
+        <Venue />
         <div className="pd-crowd-grid">
           <article>
             <span>Before 10pm</span>
