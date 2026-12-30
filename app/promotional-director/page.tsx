@@ -185,6 +185,9 @@ export default function PromotionalDirectorPage() {
               Tunnel, Twilo, LIFE, Palladium, Limelight, Club USA, Roxy,
               Webster Hall, Centro-Fly, Groove Jet, Guesthouse Nightclub,
               Spotlight Live, Expo, System, Wonder Bar and Tavern on the Green.
+              <strong style={{ display: "block", marginTop: "1em", color: "var(--paper)" }}>
+                If you ran New York nightlife, chances are I ran your promotions.
+              </strong>
             </p>
           </article>
           <article>
