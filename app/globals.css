@@ -3313,3 +3313,27 @@ footer{background:#050505;color:var(--paper)}
 @media (max-width:800px){
   .pd-credential-list article > .pd-cred-body{grid-column:1 / -1}
 }
+
+/* Lead form in the closing section. 16px+ inputs stop iPhones zooming in on focus. */
+.lead-form{display:grid;width:100%;max-width:680px;gap:20px 24px;grid-template-columns:1fr 1fr;font-family:var(--font-bespoke)}
+.lead-form label{display:grid;min-width:0;gap:6px;align-content:start}
+.lead-form label > span{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.lead-form small{color:#5c5a56;font-size:13px;font-weight:500}
+.lead-form :is(input,textarea,select){width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--ink);border-radius:0;background:var(--white);color:var(--ink);font:500 17px/1.4 var(--font-bespoke)}
+.lead-form textarea{min-height:96px;resize:vertical}
+.lead-form :is(input,textarea,select):focus-visible{outline:3px solid var(--magenta);outline-offset:0}
+.lead-wide{grid-column:1 / -1}
+.lead-form button{display:flex;min-height:64px;padding:18px 20px;align-items:center;justify-content:space-between;border:none;background:var(--magenta);color:var(--ink);font-size:clamp(16px,1.02vw,20px);font-weight:850;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.lead-form button:is(:hover,:focus-visible){outline:2px solid currentColor;outline-offset:-6px}
+.lead-form button[aria-disabled=true]{opacity:.6;cursor:progress}
+.lead-form button .ui-arrow{font-size:28px;line-height:1}
+.lead-note{margin:0;font-size:15px;font-weight:500}
+.lead-note a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--magenta);text-decoration-thickness:2px}
+.lead-sent{max-width:680px;padding-top:24px;border-top:1px solid var(--ink);font-family:var(--font-bespoke)}
+.lead-sent:focus{outline:none}
+.lead-sent strong{font-size:28px;font-weight:850;letter-spacing:-.03em}
+.lead-sent p{margin:8px 0 0;font-size:18px;font-weight:500}
+@media(max-width:560px){.lead-form{grid-template-columns:minmax(0,1fr)}}
+/* The form makes this section taller, so the sheep and label no longer size from its height. */
+@media(min-width:801px){.contact-label{padding-bottom:28px}}
+@media(max-width:800px){.contact-sheep{bottom:auto;height:47svh}}

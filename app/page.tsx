@@ -1,5 +1,6 @@
 "use client";
 
+import { LeadForm } from "./lead-form";
 import { Stage } from "./stage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMenu } from "./use-menu";
@@ -577,10 +578,7 @@ export default function Home() {
             <span>You already know something isn&apos;t working.</span>
             <span>That&apos;s why you&apos;re here.</span>
           </p>
-          <a href="mailto:ozzie@bespoke-mktg.com">
-            Tell me what isn&apos;t working.
-            <span className="ui-arrow ui-arrow-diagonal" aria-hidden="true" />
-          </a>
+          <LeadForm />
         </div>
       </section>
 
