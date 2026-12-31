@@ -172,50 +172,50 @@ export default function PromotionalDirectorPage() {
             <span>01</span>
             <h3>Director of Promotions</h3>
             <p>
-              Home Nightclub, St. Louis. Angad Arts Hotel, St. Louis. TAO Las Vegas. Groove Jet, Miami. Centro-Fly, New York.{" "}
-              <strong style={{ color: "var(--paper)" }}>
+              <strong>Home Nightclub, St. Louis. Angad Arts Hotel, St. Louis. TAO Las Vegas. Groove Jet, Miami. Centro-Fly, New York.</strong>{" "}
+              <em>
                 Staffing, programming, partnerships, promotional teams, content direction
                 and social media management. All of it shapes the culture of a venue.
                 The funny thing about nightlife is how much of the work happens during the day.
-              </strong>
+              </em>
             </p>
           </article>
           <article>
             <span>02</span>
             <h3>Director of VIP Distribution</h3>
             <p>
-              Hamptons Magazine, BlackBook, Manhattan File and Zink.{" "}
-              <strong style={{ color: "var(--paper)" }}>
+              <strong>Hamptons Magazine, BlackBook, Manhattan File and Zink.</strong>{" "}
+              <em>
                 We blanketed Manhattan and the Hamptons, from newsstands and modeling
                 agencies to the right coffee tables. A bartender could be just as
                 influential as the executive buying the back cover. We knew which bartender.
-              </strong>
+              </em>
             </p>
           </article>
           <article>
             <span>03</span>
             <h3>New York nightlife</h3>
             <p>
-              Tunnel, Twilo, LIFE, Palladium, Limelight, Club USA, Roxy,
+              <strong>Tunnel, Twilo, LIFE, Palladium, Limelight, Club USA, Roxy,
               Webster Hall, Exit, Veruka, Guesthouse Nightclub,
-              Spotlight Live, Expo, System, Wonder Bar and Tavern on the Green.{" "}
-              <strong style={{ color: "var(--paper)" }}>
+              Spotlight Live, Expo, System, Wonder Bar and Tavern on the Green.</strong>{" "}
+              <em>
                 I could go on and on. Let’s just say if you ran New York nightlife,
                 chances are I ran your promotions.
-              </strong>
+              </em>
             </p>
           </article>
           <article>
             <span>04</span>
             <h3>Sniper Marketing</h3>
             <p>
-              I founded Sniper Marketing. Xbox, Diesel and Snapple were three
-              of our 100+ clients. We had street teams in over 40 cities.{" "}
-              <strong style={{ color: "var(--paper)" }}>
+              <strong>I founded Sniper Marketing. Xbox, Diesel and Snapple were three
+              of our 100+ clients. We had street teams in over 40 cities.</strong>{" "}
+              <em>
                 We called it guerrilla marketing. The agencies called it
                 unquantifiable. Today they call it experiential marketing,
                 and it has its own department.
-              </strong>
+              </em>
             </p>
           </article>
         </div>
