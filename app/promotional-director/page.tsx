@@ -171,52 +171,63 @@ export default function PromotionalDirectorPage() {
           <article>
             <span>01</span>
             <h3>Director of Promotions</h3>
-            <p>
-              <strong>Home Nightclub, St. Louis. Angad Arts Hotel, St. Louis. TAO Las Vegas. Groove Jet, Miami. Centro-Fly, New York.</strong>{" "}
-              <em>
+            <div className="pd-cred-body">
+              <p className="pd-cred-facts">
+                Home Nightclub, St. Louis. Angad Arts Hotel, St. Louis. TAO Las Vegas. Groove Jet, Miami. Centro-Fly, New York.
+              </p>
+              <p className="pd-cred-voice">
                 Staffing, programming, partnerships, promotional teams, content direction
-                and social media management. All of it shapes the culture of a venue.
-                The funny thing about nightlife is how much of the work happens during the day.
-              </em>
-            </p>
+                and social media management. All of it shapes the culture of a venue.{" "}
+                <em>The funny thing about nightlife is how much of the work happens during the day.</em>
+              </p>
+            </div>
           </article>
           <article>
             <span>02</span>
             <h3>Director of VIP Distribution</h3>
-            <p>
-              <strong>Hamptons Magazine, BlackBook, Manhattan File and Zink.</strong>{" "}
-              <em>
+            <div className="pd-cred-body">
+              <p className="pd-cred-facts">
+                Hamptons Magazine, BlackBook, Manhattan File and Zink.
+              </p>
+              <p className="pd-cred-voice">
                 We blanketed Manhattan and the Hamptons, from newsstands and modeling
                 agencies to the right coffee tables. A bartender could be just as
-                influential as the executive buying the back cover. We knew which bartender.
-              </em>
-            </p>
+                influential as the executive buying the back cover.{" "}
+                <em>We knew which bartender.</em>
+              </p>
+            </div>
           </article>
           <article>
             <span>03</span>
             <h3>New York nightlife</h3>
-            <p>
-              <strong>Tunnel, Twilo, LIFE, Palladium, Limelight, Club USA, Roxy,
-              Webster Hall, Exit, Veruka, Guesthouse Nightclub,
-              Spotlight Live, Expo, System, Wonder Bar and Tavern on the Green.</strong>{" "}
-              <em>
-                I could go on and on. Let’s just say if you ran New York nightlife,
-                chances are I ran your promotions.
-              </em>
-            </p>
+            <div className="pd-cred-body">
+              <p className="pd-cred-facts">
+                Tunnel, Twilo, LIFE, Palladium, Limelight, Club USA, Roxy,
+                Webster Hall, Exit, Veruka, Guesthouse Nightclub,
+                Spotlight Live, Expo, System, Wonder Bar and Tavern on the Green.
+              </p>
+              <p className="pd-cred-voice">
+                I could go on and on.{" "}
+                <em>Let’s just say if you ran New York nightlife,
+                chances are I ran your promotions.</em>
+              </p>
+            </div>
           </article>
           <article>
             <span>04</span>
             <h3>Sniper Marketing</h3>
-            <p>
-              <strong>I founded Sniper Marketing. Xbox, Diesel and Snapple were three
-              of our 100+ clients. We had street teams in over 40 cities.</strong>{" "}
-              <em>
+            <div className="pd-cred-body">
+              <p className="pd-cred-facts">
+                I founded Sniper Marketing. Xbox, Diesel and Snapple were three
+                of our 100+ clients. We had street teams in over 40 cities.
+              </p>
+              <p className="pd-cred-voice">
                 We called it guerrilla marketing. The agencies called it
-                unquantifiable. Today they call it experiential marketing,
-                and it has its own department.
-              </em>
-            </p>
+                unquantifiable.{" "}
+                <em>Today they call it experiential marketing,
+                and it has its own department.</em>
+              </p>
+            </div>
           </article>
         </div>
 

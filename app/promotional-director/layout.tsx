@@ -1,4 +1,16 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
+
+// Geist SemiBold Italic from Vercel (SIL Open Font License, see app/fonts/Geist-OFL.txt).
+// Used only by the closing lines of the career cards.
+const geistItalic = localFont({
+  src: "../fonts/Geist-SemiBoldItalic.woff2",
+  weight: "600",
+  style: "italic",
+  variable: "--font-geist-italic",
+  display: "swap",
+  preload: false,
+});
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -36,5 +48,5 @@ export default function PromotionalDirectorLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return children;
+  return <div className={geistItalic.variable} style={{ display: "contents" }}>{children}</div>;
 }
