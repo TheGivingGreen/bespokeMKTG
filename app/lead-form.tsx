@@ -43,7 +43,7 @@ function Field({ name, label, optional, error, wide, children }: {
   );
 }
 
-export function LeadForm({ treatment }: { treatment: "a" | "b" }) {
+export function LeadForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [heard, setHeard] = useState("");
@@ -96,7 +96,7 @@ export function LeadForm({ treatment }: { treatment: "a" | "b" }) {
 
   if (status === "sent") {
     return (
-      <div className={`lead-sent lead-sent-${treatment}`} ref={sentRef} tabIndex={-1} role="status">
+      <div className="lead-sent" ref={sentRef} tabIndex={-1} role="status">
         <strong>Got it.</strong>
         <p>Your message came straight to me. I&apos;ll be in touch.</p>
       </div>
@@ -110,30 +110,9 @@ export function LeadForm({ treatment }: { treatment: "a" | "b" }) {
     "aria-describedby": errors[name] ? `lead-${name}-problem` : undefined,
   });
 
-  const message = (
-    <Field key="message" name="message" label="What are we getting into?" error={errors.message} wide>
-      <textarea {...control("message")} rows={2} maxLength={1900} required />
-    </Field>
-  );
-
-  const details = [
-    <Field key="name" name="name" label="Name" error={errors.name}>
-      <input {...control("name")} type="text" autoComplete="name" maxLength={120} required />
-    </Field>,
-    <Field key="business" name="business" label="Business" optional>
-      <input {...control("business")} type="text" autoComplete="organization" maxLength={160} />
-    </Field>,
-    <Field key="email" name="email" label="Email" error={errors.email}>
-      <input {...control("email")} type="email" autoComplete="email" maxLength={200} required />
-    </Field>,
-    <Field key="phone" name="phone" label="Phone" optional>
-      <input {...control("phone")} type="tel" autoComplete="tel" maxLength={40} />
-    </Field>,
-  ];
-
   return (
     <form
-      className={`lead-form lead-form-${treatment}`}
+      className="lead-form"
       name="lead"
       method="POST"
       onSubmit={handleSubmit}
@@ -147,41 +126,41 @@ export function LeadForm({ treatment }: { treatment: "a" | "b" }) {
         <label>Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
       </p>
 
-      {treatment === "a" ? [...details, message] : [message, ...details]}
+      <Field name="message" label="What are we getting into?" error={errors.message} wide>
+        <textarea {...control("message")} rows={2} maxLength={1900} required />
+      </Field>
+      <Field name="name" label="Name" error={errors.name}>
+        <input {...control("name")} type="text" autoComplete="name" maxLength={120} required />
+      </Field>
+      <Field name="business" label="Business" optional>
+        <input {...control("business")} type="text" autoComplete="organization" maxLength={160} />
+      </Field>
+      <Field name="email" label="Email" error={errors.email}>
+        <input {...control("email")} type="email" autoComplete="email" maxLength={200} required />
+      </Field>
+      <Field name="phone" label="Phone" optional>
+        <input {...control("phone")} type="tel" autoComplete="tel" maxLength={40} />
+      </Field>
 
-      {treatment === "a" ? (
-        <Field name="heard" label="How did you hear about me?" optional wide>
-          <select id="lead-heard" name="heard" value={heard} data-empty={heard ? undefined : ""} onChange={(event) => setHeard(event.target.value)}>
-            <option value="">Pick one</option>
-            {heardOptions.map((option) => (
-              <option key={option.value} value={option.value}>{option.label}</option>
-            ))}
-          </select>
-          <svg className="lead-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path d="M2 5l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-        </Field>
-      ) : (
-        <fieldset className="lead-field lead-heard lead-wide">
-          <legend>How did you hear about me?<small> optional</small></legend>
-          <div className="lead-choices">
-            {heardOptions.map((option) => (
-              <label key={option.value}>
-                <input
-                  type="radio"
-                  name="heard"
-                  value={option.value}
-                  checked={heard === option.value}
-                  onChange={() => setHeard(option.value)}
-                  // A second press clears the choice, because the question is optional.
-                  onClick={() => heard === option.value && setHeard("")}
-                />
-                <span>{option.label}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
+      <fieldset className="lead-field lead-heard lead-wide">
+        <legend>How did you hear about me?<small> optional</small></legend>
+        <div className="lead-choices">
+          {heardOptions.map((option) => (
+            <label key={option.value}>
+              <input
+                type="radio"
+                name="heard"
+                value={option.value}
+                checked={heard === option.value}
+                onChange={() => setHeard(option.value)}
+                // A second press clears the choice, because the question is optional.
+                onClick={() => heard === option.value && setHeard("")}
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <div className="lead-send lead-wide">
         <button type="submit" aria-disabled={status === "sending"}>

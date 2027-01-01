@@ -1,9 +1,8 @@
 "use client";
 
-import { ContactTreatment } from "./contact-treatment";
 import { LeadForm } from "./lead-form";
 import { Stage } from "./stage";
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useMenu } from "./use-menu";
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -98,7 +97,6 @@ const projects = [
 ];
 
 export default function Home() {
-  const treatment = useContext(ContactTreatment);
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   useMenu(menuOpen, closeMenu);
@@ -564,7 +562,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`contact-section contact-${treatment}`} id="contact">
+      <section className="contact-section" id="contact">
         <div className="contact-stage">
           <div className="contact-sheep" aria-hidden="true">
             <div className="solo"><img src={`${githubPagesBasePath}/sheep/black-sheep.webp`} alt="" loading="lazy" decoding="async" /></div>
@@ -581,10 +579,9 @@ export default function Home() {
               <span>You already know something isn&apos;t working.</span>
               <span>That&apos;s why you&apos;re here.</span>
             </p>
-            {treatment === "a" ? <LeadForm treatment="a" /> : null}
           </div>
         </div>
-        {treatment === "b" ? <LeadForm treatment="b" /> : null}
+        <LeadForm />
       </section>
 
       <footer>
