@@ -3408,3 +3408,12 @@ footer{background:#050505;color:var(--paper)}
 .pd-final .lead-form small{color:var(--ink)}
 .pd-final .lead-send button{background:var(--ink);color:var(--paper);text-align:left}
 .pd-final .lead-note p:first-child{font-weight:700;text-wrap:balance}
+
+/* Closing headline. Anton's round capitals reach about 0.91em, so 0.86 left the lines touching. */
+.pd-final h2{line-height:.97}
+@media(max-width:800px){
+  /* Four set lines on phones: You already / know which / nights aren't / working. */
+  .pd-final h2{font-size:min(16.4vw,108px);line-height:.98}
+  .pd-final h2 span{display:block;white-space:nowrap}
+  .pd-final h2 br{display:none}
+}

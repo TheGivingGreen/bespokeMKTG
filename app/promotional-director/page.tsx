@@ -92,7 +92,7 @@ export default function PromotionalDirectorPage() {
             <a href={`${githubPagesBasePath}/#work`} onClick={() => setMenuOpen(false)}>Work</a>
             <a href={`${githubPagesBasePath}/#approach`} onClick={() => setMenuOpen(false)}>Approach</a>
             <a href={`${githubPagesBasePath}/#services`} onClick={() => setMenuOpen(false)}>Services</a>
-            <a href={`${githubPagesBasePath}/#contact`} onClick={() => setMenuOpen(false)}>Contact</a>
+            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
             <span className="nav-plus" aria-hidden="true">+</span>
           </nav>
         </header>
@@ -335,7 +335,10 @@ export default function PromotionalDirectorPage() {
       <section className="pd-final" id="contact">
         <div>
           <span>07 / Your move</span>
-          <h2>You already know<br />which nights aren&apos;t working.</h2>
+          <h2>
+            <span>You already</span> <span>know <br />which</span>{" "}
+            <span>nights aren&apos;t</span> <span>working.</span>
+          </h2>
           <LeadForm page="Promotional Director" />
         </div>
       </section>

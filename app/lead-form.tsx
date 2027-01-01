@@ -26,8 +26,8 @@ const pages = {
   "Promotional Director": {
     subject: "New walkthrough request (%{submissionId})",
     button: "Request a 30-minute walkthrough",
-    promise: "This is a request. I'll get back to you to set a time.",
-    sent: "Your request came straight to me. I'll be in touch to set a time.",
+    promise: "I'll be in touch to find a time that works.",
+    sent: "I'll be in touch to set a time.",
   },
 };
 
