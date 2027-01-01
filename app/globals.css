@@ -3313,3 +3313,109 @@ footer{background:#050505;color:var(--paper)}
 @media (max-width:800px){
   .pd-credential-list article > .pd-cred-body{grid-column:1 / -1}
 }
+
+/* Lead form: the services rows carried into the contact section. It runs the full width of
+   the page on ruled lines, with the questions in Anton and the answers in Geist. */
+.contact-stage{position:relative}
+.lead-form,.lead-sent{--lead-ground:var(--paper);--lead-text:var(--ink)}
+.lead-form{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-family:var(--font-bespoke)}
+.lead-field{min-width:0;margin:0;padding:0;border:0}
+.lead-wide{grid-column:1 / -1}
+.lead-field :is(label,legend) small{color:#5c5a56;font-family:var(--font-bespoke);font-size:13px;font-weight:450;letter-spacing:0;text-transform:none}
+.lead-line{position:relative}
+.lead-line::before,.lead-line::after{position:absolute;right:0;bottom:0;left:0;height:1px;background:var(--lead-text);content:"";pointer-events:none}
+.lead-line::after{height:3px;background:var(--magenta);transform:scaleX(0);transform-origin:left;transition:transform 220ms cubic-bezier(.22,.61,.36,1)}
+.lead-line:focus-within::after,.lead-field[data-error] .lead-line::after{transform:scaleX(1)}
+/* The moving line is the focus mark; the transparent outline appears in Windows high contrast. */
+.lead-line :is(input,textarea){display:block;width:100%;min-height:48px;margin:0;padding:8px 0 10px;border:0;border-radius:0;outline:2px solid transparent;background:transparent;color:var(--lead-text);font-family:var(--font-bespoke);appearance:none;caret-color:var(--magenta)}
+.lead-line textarea{resize:none;field-sizing:content;max-height:40svh}
+.lead-line :is(input,textarea):-webkit-autofill{-webkit-text-fill-color:var(--lead-text);box-shadow:inset 0 0 0 100px var(--lead-ground)}
+.lead-field .lead-problem{margin:8px 0 0;font-size:15px;font-weight:650;letter-spacing:-.01em}
+.lead-send button{display:flex;width:100%;min-height:64px;padding:18px 20px;align-items:center;justify-content:space-between;border:none;background:var(--magenta);color:var(--ink);font-size:clamp(16px,1.02vw,20px);font-weight:850;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.lead-send button:is(:hover,:focus-visible){outline:2px solid currentColor;outline-offset:-6px}
+.lead-send button[aria-disabled=true]{opacity:.6;cursor:progress}
+.lead-send button .ui-arrow{font-size:28px;line-height:1}
+.lead-note p{margin:0;font-size:15px;font-weight:500}
+.lead-send a{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--magenta);text-decoration-thickness:2px}
+.lead-send a:focus-visible{outline:2px solid var(--lead-text);outline-offset:3px}
+.lead-failed{margin-top:24px}
+.lead-failed strong,.lead-sent strong{display:block;font-family:var(--font-display),Impact,sans-serif;font-weight:400;letter-spacing:-.012em;line-height:.96;text-transform:uppercase}
+.lead-failed strong{font-size:clamp(30px,2.6vw,40px)}
+.lead-failed p{margin:6px 0 0;font-size:17px;font-weight:550;letter-spacing:-.01em}
+.lead-sent:focus{outline:none}
+.lead-sent p{margin:16px 0 0;font-size:clamp(20px,1.38vw,26px);font-weight:600;letter-spacing:-.03em;line-height:1.2}
+.lead-form{padding:0 32px 64px;column-gap:clamp(32px,4vw,72px)}
+.lead-form .lead-field:not(fieldset){padding-top:30px}
+/* A fieldset draws its legend above its own padding, so the space goes on the legend. */
+.lead-form fieldset > legend{padding-top:36px}
+.lead-form small{margin-left:8px}
+.lead-form :is(.lead-field > label,legend){display:block;font-family:var(--font-display),Impact,sans-serif;font-size:clamp(28px,2.3vw,38px);font-weight:400;letter-spacing:-.012em;line-height:1;text-transform:uppercase;transition:color 220ms ease}
+.lead-form .lead-field:focus-within > :is(label,legend){color:var(--magenta)}
+.lead-form .lead-line :is(input,textarea){padding:12px 0 16px;font-size:clamp(22px,1.75vw,30px);font-weight:600;letter-spacing:-.035em;line-height:1.25}
+.lead-form .lead-message > label{font-size:clamp(44px,5vw,84px);line-height:.96}
+.lead-form .lead-message textarea{font-size:clamp(24px,2.3vw,38px)}
+.lead-choices{display:flex;flex-wrap:wrap;margin-top:10px;gap:4px clamp(24px,2.6vw,44px)}
+.lead-choices label{position:relative;display:inline-flex;min-height:48px;align-items:center;cursor:pointer;font-size:clamp(20px,1.5vw,25px);font-weight:600;letter-spacing:-.03em}
+.lead-choices input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.lead-choices span{position:relative;padding-bottom:3px}
+.lead-choices span::after{position:absolute;right:0;bottom:0;left:0;height:3px;background:var(--magenta);content:"";transform:scaleX(0);transform-origin:left;transition:transform 220ms cubic-bezier(.22,.61,.36,1)}
+.lead-choices :is(input:checked + span,label:hover span)::after{transform:scaleX(1)}
+.lead-choices input:focus-visible + span{outline:2px solid var(--lead-text);outline-offset:5px}
+.lead-form .lead-send{display:grid;margin-top:34px;align-items:center;column-gap:clamp(32px,4vw,72px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lead-form .lead-send button{min-height:84px;grid-column:2;grid-row:1}
+.lead-form .lead-send > :is(.lead-note,.lead-failed){margin:0;grid-column:1;grid-row:1}
+.lead-sent{padding:36px 32px 72px}
+.lead-sent strong{color:var(--magenta);font-size:clamp(110px,21vw,340px);line-height:.9}
+.lead-sent p{font-size:clamp(23px,2.3vw,38px)}
+
+/* The sheep and label used to size from the section height, which the form now changes. */
+@media(min-width:801px){
+  .contact-label{padding-bottom:28px}
+  .contact-section .contact-content{min-height:min(700px,calc(100svh - 190px));padding-bottom:36px}
+  .contact-section .contact-support{margin-bottom:0}
+}
+@media(max-width:800px){
+  .contact-sheep{bottom:auto;height:47svh}
+  .contact-section .contact-content{min-height:0;padding-bottom:10px}
+  .contact-section .contact-support{margin-bottom:0}
+  .lead-form{padding:0 20px 48px}
+  .lead-form .lead-send{grid-template-columns:minmax(0,1fr)}
+  .lead-form .lead-send button{min-height:72px;grid-column:1}
+  .lead-form .lead-send > :is(.lead-note,.lead-failed){margin-top:14px;grid-row:2}
+  .lead-sent{padding:28px 20px 56px}
+  .lead-sent strong{font-size:31vw}
+}
+/* Once the referral options no longer fit one line, they hold two columns instead of wrapping. */
+@media(max-width:1000px){
+  .lead-choices{display:grid;max-width:560px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .lead-choices label:first-child{grid-column:1 / -1}
+}
+@media(max-width:560px){
+  .lead-form :is(.lead-field > label,legend){font-size:min(28px,6.6vw)}
+  .lead-choices{column-gap:20px}
+  .lead-choices label{font-size:min(20px,5.1vw)}
+  .lead-form{grid-template-columns:minmax(0,1fr)}
+  .lead-form .lead-field:not(fieldset){padding-top:26px}
+  .lead-form .lead-message > label{font-size:12.5vw;text-wrap:balance}
+}
+/* Keeps "optional" on the same line as the longest question on small phones. */
+@media(max-width:380px){.lead-form legend{font-size:5.8vw}.lead-form legend small{margin-left:6px}}
+@media(prefers-reduced-motion:reduce){.lead-line::after,.lead-choices span::after,.lead-form :is(label,legend){transition:none!important}}
+
+/* Promotional Director: the same form flipped dark. Cream type on black, magenta only as the accent. */
+.pd-final{background:var(--ink);color:var(--paper)}
+.pd-final h2 em{color:var(--magenta);font-style:normal}
+.pd-final :is(.lead-form,.lead-sent){--lead-ground:var(--ink);--lead-text:var(--paper);padding:0;color-scheme:dark}
+.pd-final .lead-form small{color:#a9a9a9}
+.pd-final .lead-send button{text-align:left}
+.pd-final .lead-note p:first-child{font-weight:700;text-wrap:balance}
+
+/* Closing headline. Anton's round capitals reach about 0.91em, so 0.86 left the lines touching. */
+/* 216px is the largest size that keeps "which nights aren't" on one line, so "working." stands alone. */
+.pd-final h2{font-size:clamp(92px,12vw,216px);line-height:.97}
+@media(max-width:800px){
+  /* Four set lines on phones: You already / know which / nights aren't / working. */
+  .pd-final h2{font-size:min(16.4vw,108px);line-height:.98}
+  .pd-final h2 :is(span,em){display:block;white-space:nowrap}
+  .pd-final h2 br{display:none}
+}

@@ -1,12 +1,12 @@
 "use client";
 
+import { LeadForm } from "../lead-form";
 import { Venue } from "../stage";
 import { useCallback, useState, useEffect, useRef } from "react";
 import { useMenu } from "../use-menu";
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-// Booking goes to email for now (Ozzie, Nov 25, 2026). Swap for a scheduling link later.
 const eventPhotos = [
   { file: "skyline", alt: "Guests in silhouette against the St. Louis skyline and the Arch at dusk" },
   { file: "red-room", alt: "A packed dance floor in red light, seen from above" },
@@ -17,10 +17,6 @@ const eventPhotos = [
   { file: "blue-haze", alt: "A crowd facing a hazy blue-lit stage" },
   { file: "lasers", alt: "A packed room under yellow and purple lasers" },
 ];
-
-const bookingHref =
-  "mailto:ozzie@bespoke-mktg.com?subject=" +
-  encodeURIComponent("Promotional Director walkthrough");
 
 const processSteps = [
   {
@@ -96,7 +92,7 @@ export default function PromotionalDirectorPage() {
             <a href={`${githubPagesBasePath}/#work`} onClick={() => setMenuOpen(false)}>Work</a>
             <a href={`${githubPagesBasePath}/#approach`} onClick={() => setMenuOpen(false)}>Approach</a>
             <a href={`${githubPagesBasePath}/#services`} onClick={() => setMenuOpen(false)}>Services</a>
-            <a href={`${githubPagesBasePath}/#contact`} onClick={() => setMenuOpen(false)}>Contact</a>
+            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
             <span className="nav-plus" aria-hidden="true">+</span>
           </nav>
         </header>
@@ -112,9 +108,9 @@ export default function PromotionalDirectorPage() {
             <p>30+ years of filling rooms, now running your nights.</p>
             <a
               className="pd-button pd-button-light"
-              href={bookingHref}
+              href="#contact"
             >
-              Book a 30-minute walkthrough
+              Request a 30-minute walkthrough
               <span className="ui-arrow ui-arrow-horizontal" aria-hidden="true" />
             </a>
           </div>
@@ -339,11 +335,11 @@ export default function PromotionalDirectorPage() {
       <section className="pd-final" id="contact">
         <div>
           <span>07 / Your move</span>
-          <h2>You already know<br />which nights aren&apos;t working.</h2>
-          <a className="pd-button pd-button-dark" href={bookingHref}>
-            Book a 30-minute walkthrough
-            <span className="ui-arrow ui-arrow-horizontal" aria-hidden="true" />
-          </a>
+          <h2>
+            <span>You already</span> <span>know <br />which</span>{" "}
+            <span>nights aren&apos;t</span> <em>working.</em>
+          </h2>
+          <LeadForm page="Promotional Director" />
         </div>
       </section>
 
