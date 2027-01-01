@@ -1,8 +1,9 @@
 "use client";
 
+import { ContactTreatment } from "./contact-treatment";
 import { LeadForm } from "./lead-form";
 import { Stage } from "./stage";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useMenu } from "./use-menu";
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -97,6 +98,7 @@ const projects = [
 ];
 
 export default function Home() {
+  const treatment = useContext(ContactTreatment);
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   useMenu(menuOpen, closeMenu);
@@ -562,24 +564,27 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contact-section" id="contact">
-        <div className="contact-sheep" aria-hidden="true">
-          <div className="solo"><img src={`${githubPagesBasePath}/sheep/black-sheep.webp`} alt="" loading="lazy" decoding="async" /></div>
+      <section className={`contact-section contact-${treatment}`} id="contact">
+        <div className="contact-stage">
+          <div className="contact-sheep" aria-hidden="true">
+            <div className="solo"><img src={`${githubPagesBasePath}/sheep/black-sheep.webp`} alt="" loading="lazy" decoding="async" /></div>
+          </div>
+          <div className="contact-content">
+            <span className="contact-label">05 / Your move</span>
+            <h2>
+              <span>You didn&apos;t</span>
+              <span>build all this</span>
+              <span>to feel like</span>
+              <em>everyone else.</em>
+            </h2>
+            <p className="contact-support">
+              <span>You already know something isn&apos;t working.</span>
+              <span>That&apos;s why you&apos;re here.</span>
+            </p>
+            {treatment === "a" ? <LeadForm treatment="a" /> : null}
+          </div>
         </div>
-        <div className="contact-content">
-          <span className="contact-label">05 / Your move</span>
-          <h2>
-            <span>You didn&apos;t</span>
-            <span>build all this</span>
-            <span>to feel like</span>
-            <em>everyone else.</em>
-          </h2>
-          <p className="contact-support">
-            <span>You already know something isn&apos;t working.</span>
-            <span>That&apos;s why you&apos;re here.</span>
-          </p>
-          <LeadForm />
-        </div>
+        {treatment === "b" ? <LeadForm treatment="b" /> : null}
       </section>
 
       <footer>
