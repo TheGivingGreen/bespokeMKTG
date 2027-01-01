@@ -337,7 +337,7 @@ export default function PromotionalDirectorPage() {
           <span>07 / Your move</span>
           <h2>
             <span>You already</span> <span>know <br />which</span>{" "}
-            <span>nights aren&apos;t</span> <span>working.</span>
+            <span>nights aren&apos;t</span> <em>working.</em>
           </h2>
           <LeadForm page="Promotional Director" />
         </div>
