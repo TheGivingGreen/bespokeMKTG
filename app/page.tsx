@@ -3,6 +3,7 @@
 import { Stage } from "./stage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMenu } from "./use-menu";
+import { LeadButton } from "./lead-form";
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -577,10 +578,10 @@ export default function Home() {
             <span>You already know something isn&apos;t working.</span>
             <span>That&apos;s why you&apos;re here.</span>
           </p>
-          <a href="mailto:ozzie@bespoke-mktg.com">
+          <LeadButton href="mailto:ozzie@bespoke-mktg.com" page="Home">
             Tell me what isn&apos;t working.
             <span className="ui-arrow ui-arrow-diagonal" aria-hidden="true" />
-          </a>
+          </LeadButton>
         </div>
       </section>
 

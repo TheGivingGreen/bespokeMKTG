@@ -3,6 +3,7 @@
 import { Venue } from "../stage";
 import { useCallback, useState, useEffect, useRef } from "react";
 import { useMenu } from "../use-menu";
+import { LeadButton } from "../lead-form";
 
 const githubPagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -110,13 +111,15 @@ export default function PromotionalDirectorPage() {
           </h1>
           <div className="pd-hero-bottom">
             <p>30+ years of filling rooms, now running your nights.</p>
-            <a
+            <LeadButton
               className="pd-button pd-button-light"
               href={bookingHref}
+              service="Promotional Director"
+              page="Promotional Director, top"
             >
               Book a 30-minute walkthrough
               <span className="ui-arrow ui-arrow-horizontal" aria-hidden="true" />
-            </a>
+            </LeadButton>
           </div>
         </div>
         <span className="pd-hero-index" aria-hidden="true">01</span>
@@ -340,10 +343,10 @@ export default function PromotionalDirectorPage() {
         <div>
           <span>07 / Your move</span>
           <h2>You already know<br />which nights aren&apos;t working.</h2>
-          <a className="pd-button pd-button-dark" href={bookingHref}>
+          <LeadButton className="pd-button pd-button-dark" href={bookingHref} service="Promotional Director" page="Promotional Director, bottom">
             Book a 30-minute walkthrough
             <span className="ui-arrow ui-arrow-horizontal" aria-hidden="true" />
-          </a>
+          </LeadButton>
         </div>
       </section>
 
