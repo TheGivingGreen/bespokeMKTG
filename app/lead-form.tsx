@@ -14,6 +14,23 @@ const heardOptions = [
   { value: "Other", label: "Somewhere else" },
 ];
 
+// The page an inquiry came from. The keys match the "Inquiry page" options in the Notion leads database.
+const pages = {
+  Homepage: {
+    subject: "New website lead (%{submissionId})",
+    button: "Send it",
+    promise: null,
+    sent: "Your message came straight to me. I'll be in touch.",
+  },
+  // A request until there is a real scheduling link, so nothing here may sound like a confirmed time.
+  "Promotional Director": {
+    subject: "New walkthrough request (%{submissionId})",
+    button: "Request a 30-minute walkthrough",
+    promise: "This is a request. I'll get back to you to set a time.",
+    sent: "Your request came straight to me. I'll be in touch to set a time.",
+  },
+};
+
 type Control = HTMLInputElement | HTMLTextAreaElement;
 
 function problemWith(field: Control) {
@@ -43,7 +60,8 @@ function Field({ name, label, optional, error, wide, children }: {
   );
 }
 
-export function LeadForm() {
+export function LeadForm({ page }: { page: keyof typeof pages }) {
+  const copy = pages[page];
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [heard, setHeard] = useState("");
@@ -98,7 +116,7 @@ export function LeadForm() {
     return (
       <div className="lead-sent" ref={sentRef} tabIndex={-1} role="status">
         <strong>Got it.</strong>
-        <p>Your message came straight to me. I&apos;ll be in touch.</p>
+        <p>{copy.sent}</p>
       </div>
     );
   }
@@ -121,7 +139,8 @@ export function LeadForm() {
       onInput={handleInput}
     >
       <input type="hidden" name="form-name" value="lead" />
-      <input type="hidden" name="subject" value="New website lead (%{submissionId})" />
+      <input type="hidden" name="subject" value={copy.subject} />
+      <input type="hidden" name="page" value={page} />
       <p hidden>
         <label>Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
       </p>
@@ -164,7 +183,7 @@ export function LeadForm() {
 
       <div className="lead-send lead-wide">
         <button type="submit" aria-disabled={status === "sending"}>
-          {status === "sending" ? "Sending" : "Send it"}
+          {status === "sending" ? "Sending" : copy.button}
           <span className="ui-arrow ui-arrow-horizontal" aria-hidden="true" />
         </button>
         {status === "error" ? (
@@ -173,7 +192,10 @@ export function LeadForm() {
             <p>Email me instead: <a href={`mailto:${email}`}>{email}</a></p>
           </div>
         ) : (
-          <p className="lead-note">Rather email? <a href={`mailto:${email}`}>{email}</a></p>
+          <div className="lead-note">
+            {copy.promise ? <p>{copy.promise}</p> : null}
+            <p>Rather email? <a href={`mailto:${email}`}>{email}</a></p>
+          </div>
         )}
       </div>
     </form>

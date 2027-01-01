@@ -3,11 +3,14 @@
 // If this fails, the submission is still saved in Netlify under Forms.
 
 const sources = ["Referral", "Instagram", "Event", "Walk-in", "Other"];
+const pages = ["Homepage", "Promotional Director"];
 const clean = (value) => String(value ?? "").trim().slice(0, 1900);
 const text = (value) => ({ rich_text: value ? [{ text: { content: value } }] : [] });
 
 export function leadProperties(data) {
   const heard = clean(data.heard);
+  const page = clean(data.page);
+  const walkthrough = page === "Promotional Director";
   return {
     Name: { title: [{ text: { content: clean(data.name) || "No name given" } }] },
     Business: text(clean(data.business)),
@@ -16,7 +19,9 @@ export function leadProperties(data) {
     Message: text(clean(data.message)),
     Stage: { status: { name: "New" } },
     Source: { select: { name: sources.includes(heard) ? heard : "Website form" } },
-    "Next step": text("Reply to their website form message"),
+    ...(pages.includes(page) && { "Inquiry page": { select: { name: page } } }),
+    ...(walkthrough && { Service: { multi_select: [{ name: "Promotional Director" }] } }),
+    "Next step": text(walkthrough ? "Reply to set a time for their 30-minute walkthrough" : "Reply to their website form message"),
   };
 }
 
